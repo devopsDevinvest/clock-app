@@ -1,0 +1,28 @@
+# Clock App Environment Variables for MySQL
+# Copy this file to /flask/env_variables on your nginx server
+# For Google Cloud Run, set these as environment variables in the Cloud Run console
+
+# Flask Environment (production or development)
+FLASK_ENV=production
+
+# Security Keys - CHANGE THESE IN PRODUCTION!
+# Generate strong random keys: python -c "import secrets; print(secrets.token_urlsafe(32))"
+CLOCKAPP_SECRET_KEY=your-super-secret-key-here-change-this
+CLOCKAPP_JWT_SECRET_KEY=your-jwt-secret-key-here-change-this
+
+# MySQL Database Configuration
+CLOCKAPP_DB_HOST=localhost
+CLOCKAPP_DB_PORT=3306
+CLOCKAPP_DB_NAME=clockapp_db
+CLOCKAPP_DB_USER=clockapp_user
+CLOCKAPP_DB_PASS=your-strong-password-here
+
+# Optional: Custom path for env file (default: /flask/env_variables)
+# ENV_FILE_PATH=/custom/path/to/env_variables
+
+# Notes:
+# - For Cloud Run, use Cloud SQL instance connection name as DB_HOST
+#   Example: /cloudsql/project:region:instance
+# - Default port for MySQL is 3306
+# - Ensure your MySQL server allows connections from your application
+# - Use strong, unique passwords in production

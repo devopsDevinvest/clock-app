@@ -1,0 +1,22 @@
+[Unit]
+Description=Clock App Flask Application
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/clock_app/web_service
+Environment="PATH=/path/to/clock_app/web_service/venv/bin"
+Environment="ENV_FILE_PATH=/flask/env_variables"
+ExecStart=/path/to/clock_app/web_service/venv/bin/gunicorn --workers 4 --bind 127.0.0.1:5000 --timeout 120 "app:create_app()"
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+KillSignal=SIGQUIT
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+# Nginx Configuration for Flutter Web App at /clockapp/
+
+# Option 1: If you're serving the Flutter app at /clockapp/ on the same domain
+location /clockapp/ {
+    alias /path/to/your/build/web/;
+    try_files $uri $uri/ /clockapp/index.html;
+    
+    # Handle Flutter routing
+    location ~ ^/clockapp/(.*)$ {
+        try_files $uri $uri/ /clockapp/index.html;
+    }
+}
+
+# Option 2: More comprehensive configuration with proper headers
+location /clockapp/ {
+    alias /path/to/your/build/web/;
+    index index.html;
+    
+    # Enable CORS if needed
+    add_header Access-Control-Allow-Origin *;
+    
+    # Cache static assets
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+    
+    # Handle Flutter routing - all routes go to index.html
+    try_files $uri $uri/ /clockapp/index.html;
+}
+
+# Important Notes:
+# 1. Replace /path/to/your/build/web/ with actual path to your build/web directory
+# 2. The trailing slash in /clockapp/ is important
+# 3. Use 'alias' not 'root' when serving from subdirectory
+# 4. After changing config, test and reload nginx:
+#    sudo nginx -t
+#    sudo systemctl reload nginx
