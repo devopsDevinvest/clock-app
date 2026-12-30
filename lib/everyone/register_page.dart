@@ -165,18 +165,14 @@ class _RegisterPageState extends State<RegisterPage> {
                             '${langProvider.getText('join')} ${widget.companyName}',
                             style: TextStyle(
                               fontSize: isLargeScreen ? 28 : 24,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                               color: colors['accent'],
                             ),
                             textAlign: TextAlign.center,
                           ),
                           SizedBox(height: isLargeScreen ? 40 : 30),
                           Card(
-                            elevation: 4,
                             color: colors['cardBackground'],
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(isLargeScreen ? 20 : 15),
-                            ),
                             child: Padding(
                               padding: EdgeInsets.all(isLargeScreen ? 28.0 : 20.0),
                               child: Column(
@@ -268,18 +264,10 @@ class _RegisterPageState extends State<RegisterPage> {
                                             onPressed: _register,
                                             style: ElevatedButton.styleFrom(
                                               backgroundColor: colors['accent'],
-                                              foregroundColor: colors['textColor'],
-                                              side: BorderSide(
-                                                color: colors['textColor']!.withValues(alpha: 0.3),
-                                                width: 2.0,
-                                              ),
-                                              elevation: 3,
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(12),
-                                              ),
+                                              foregroundColor: colors['onAccent'],
                                               textStyle: TextStyle(
                                                 fontSize: isLargeScreen ? 20 : 18,
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w600,
                                               ),
                                               padding: EdgeInsets.symmetric(vertical: isLargeScreen ? 16 : 12),
                                             ),
@@ -342,10 +330,6 @@ class _RegisterPageState extends State<RegisterPage> {
       decoration: InputDecoration(
         labelText: labelText,
         prefixIcon: Icon(icon, color: colors['accent'], size: isLargeScreen ? 24 : 20),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
-        labelStyle: TextStyle(color: colors['textColor']),
         helperText: helperText,
         helperStyle: helperText != null 
             ? TextStyle(color: colors['textColor']?.withValues(alpha: 0.7))

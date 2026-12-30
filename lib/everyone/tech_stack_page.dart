@@ -51,7 +51,7 @@ class TechStackPage extends StatelessWidget {
                             style: TextStyle(
                               color: colors['textColor'],
                               fontSize: 32,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                           Text(
@@ -200,9 +200,6 @@ class TechStackPage extends StatelessWidget {
                           backgroundColor: colors['accent'],
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
                         ),
                       ),
                     ),
@@ -243,7 +240,7 @@ class TechStackPage extends StatelessWidget {
               style: TextStyle(
                 color: colors['accent'],
                 fontSize: 22,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -261,13 +258,6 @@ class TechStackPage extends StatelessWidget {
               color: colors['accent']!.withValues(alpha: 0.2),
               width: 1,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: colors['accent']!.withValues(alpha: 0.05),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,7 +281,7 @@ class TechStackPage extends StatelessWidget {
                       style: TextStyle(
                         color: colors['textColor'],
                         fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(height: 6),

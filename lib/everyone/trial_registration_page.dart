@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
@@ -69,7 +70,7 @@ class TrialRegistrationPageState extends State<TrialRegistrationPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('${Translations.get('error', language: Provider.of<LanguageProvider>(context, listen: false).currentLanguage)}: $e'),
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.danger,
             ),
           );
         }
@@ -133,15 +134,7 @@ class TrialRegistrationPageState extends State<TrialRegistrationPage> {
 
                       // Trial registration card
                       Card(
-                        elevation: 4,
                         color: colors['cardBackground'],
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(isLargeScreen ? 20 : 16),
-                          side: BorderSide(
-                            color: colors['accent']!.withValues(alpha: 0.3),
-                            width: 1,
-                          ),
-                        ),
                         child: Padding(
                           padding: EdgeInsets.all(isLargeScreen ? 32.0 : 24.0),
                           child: Form(
@@ -153,7 +146,7 @@ class TrialRegistrationPageState extends State<TrialRegistrationPage> {
                                   Translations.get('start_free_trial', language: lang),
                                   style: TextStyle(
                                     fontSize: isLargeScreen ? 28 : 24,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: colors['textColor'],
                                   ),
                                   textAlign: TextAlign.center,
@@ -177,20 +170,8 @@ class TrialRegistrationPageState extends State<TrialRegistrationPage> {
                                     labelText: Translations.get('company_name', language: lang),
                                     hintText: Translations.get('enter_company_name', language: lang),
                                     prefixIcon: Icon(Icons.business, color: colors['accent']),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: colors['accent']!.withValues(alpha: 0.3)),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: colors['accent']!, width: 2),
-                                    ),
                                     filled: true,
                                     fillColor: colors['cardBackground'],
-                                    labelStyle: TextStyle(color: colors['textColor']),
                                     hintStyle: TextStyle(color: colors['textColor']!.withValues(alpha: 0.5)),
                                   ),
                                   validator: (value) {
@@ -220,7 +201,7 @@ class TrialRegistrationPageState extends State<TrialRegistrationPage> {
                                       Text(
                                         Translations.get('trial_includes', language: lang),
                                         style: TextStyle(
-                                          fontWeight: FontWeight.bold,
+                                          fontWeight: FontWeight.w600,
                                           color: colors['textColor'],
                                           fontSize: 16,
                                         ),
@@ -232,7 +213,7 @@ class TrialRegistrationPageState extends State<TrialRegistrationPage> {
                                           padding: const EdgeInsets.symmetric(vertical: 2),
                                           child: Row(
                                             children: [
-                                              Icon(Icons.check_circle_outline, color: Colors.green, size: 16),
+                                              Icon(Icons.check_circle_outline, color: AppColors.success, size: 16),
                                               const SizedBox(width: 8),
                                               Expanded(
                                                 child: Text(
@@ -257,19 +238,15 @@ class TrialRegistrationPageState extends State<TrialRegistrationPage> {
                                     onPressed: _isLoading ? null : _createTrialCompany,
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: colors['accent'],
-                                      foregroundColor: colors['textColor'],
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      elevation: 2,
+                                      foregroundColor: colors['onAccent'],
                                     ),
                                     child: _isLoading
-                                        ? CircularProgressIndicator(color: colors['textColor'])
+                                        ? CircularProgressIndicator(color: colors['onAccent'])
                                         : Text(
                                             Translations.get('start_30_day_trial', language: lang),
                                             style: TextStyle(
                                               fontSize: isLargeScreen ? 18 : 16,
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                   ),
@@ -382,7 +359,7 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(Translations.get('admin_account_created_success', language: Provider.of<LanguageProvider>(context, listen: false).currentLanguage)),
-                backgroundColor: Colors.green,
+                backgroundColor: AppColors.success,
               ),
             );
             Navigator.pushAndRemoveUntil(
@@ -407,7 +384,7 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('${Translations.get('registration_error', language: Provider.of<LanguageProvider>(context, listen: false).currentLanguage)}: $e'),
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.danger,
             ),
           );
         }
@@ -432,7 +409,7 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
       backgroundColor: colors['cardBackground'],
       title: Row(
         children: [
-          Icon(Icons.check_circle, color: Colors.green, size: 32),
+          Icon(Icons.check_circle, color: AppColors.success, size: 32),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -465,7 +442,7 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
                       Text(
                         Translations.get('company_details', language: lang),
                         style: TextStyle(
-                          fontWeight: FontWeight.bold, 
+                          fontWeight: FontWeight.w600, 
                           fontSize: 16,
                           color: colors['textColor'],
                         ),
@@ -493,7 +470,7 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
                 Text(
                   Translations.get('create_admin_account', language: lang),
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     fontSize: 18,
                     color: colors['textColor'],
                   ),
@@ -514,8 +491,6 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
                   style: TextStyle(color: colors['textColor']),
                   decoration: InputDecoration(
                     labelText: Translations.get('first_name', language: lang),
-                    labelStyle: TextStyle(color: colors['textColor']),
-                    border: const OutlineInputBorder(),
                     prefixIcon: Icon(Icons.person, color: colors['accent']),
                   ),
                   validator: (value) {
@@ -533,8 +508,6 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
                   style: TextStyle(color: colors['textColor']),
                   decoration: InputDecoration(
                     labelText: Translations.get('last_name', language: lang),
-                    labelStyle: TextStyle(color: colors['textColor']),
-                    border: const OutlineInputBorder(),
                     prefixIcon: Icon(Icons.person_outline, color: colors['accent']),
                   ),
                   validator: (value) {
@@ -553,8 +526,6 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     labelText: Translations.get('email', language: lang),
-                    labelStyle: TextStyle(color: colors['textColor']),
-                    border: const OutlineInputBorder(),
                     prefixIcon: Icon(Icons.email, color: colors['accent']),
                   ),
                   validator: (value) {
@@ -576,8 +547,6 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
                     labelText: Translations.get('password', language: lang),
-                    labelStyle: TextStyle(color: colors['textColor']),
-                    border: const OutlineInputBorder(),
                     prefixIcon: Icon(Icons.lock, color: colors['accent']),
                     helperText: Translations.get('password_requirements', language: lang),
                     helperStyle: TextStyle(color: colors['textColor']?.withValues(alpha: 0.7)),
@@ -615,8 +584,6 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
                   obscureText: _obscureConfirmPassword,
                   decoration: InputDecoration(
                     labelText: Translations.get('confirm_password', language: lang),
-                    labelStyle: TextStyle(color: colors['textColor']),
-                    border: const OutlineInputBorder(),
                     prefixIcon: Icon(Icons.lock_outline, color: colors['accent']),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -664,7 +631,7 @@ class _AdminRegistrationDialogState extends State<_AdminRegistrationDialog> {
           onPressed: _isLoading ? null : _registerAdmin,
           style: ElevatedButton.styleFrom(
             backgroundColor: colors['accent'],
-            foregroundColor: colors['textColor'],
+            foregroundColor: colors['onAccent'],
           ),
           child: _isLoading
               ? const SizedBox(

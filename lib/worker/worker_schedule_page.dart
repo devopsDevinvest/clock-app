@@ -1,3 +1,5 @@
+import '../widgets/content_width.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -284,13 +286,13 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
     if (isSelected) {
       dayColor = colors['accent']!.withValues(alpha: 0.3);
     } else if (isParentalLeave) {
-      dayColor = Colors.purple.withValues(alpha: 0.2);
+      dayColor = AppColors.leave.withValues(alpha: 0.12);
     } else if (isVacation) {
-      dayColor = colors['workVacation']!.withValues(alpha: 0.2);
+      dayColor = colors['workVacation']!.withValues(alpha: 0.12);
     } else if (holidayType == 'OB2') {
-      dayColor = colors['workOB2']!.withValues(alpha: 0.2);
+      dayColor = colors['workOB2']!.withValues(alpha: 0.12);
     } else if (holidayType == 'OB3') {
-      dayColor = colors['workOB3']!.withValues(alpha: 0.2);
+      dayColor = colors['workOB3']!.withValues(alpha: 0.12);
     } else if (isToday) {
       dayColor = colors['accent']!.withValues(alpha: 0.1);
     } else {
@@ -321,17 +323,10 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
                   ? colors['accent']! 
                   : (isToday 
                       ? colors['accent']!
-                      : colors['textColor']!.withValues(alpha: 0.3)),
+                      : colors['border']!),
               width: isSelected ? 2 : 1,
             ),
             borderRadius: BorderRadius.circular(8),
-            boxShadow: [
-              BoxShadow(
-                color: colors['textColor']!.withValues(alpha: 0.05),
-                blurRadius: 1,
-                offset: const Offset(0, 1),
-              ),
-            ],
           ),
           child: Stack(
             children: [
@@ -343,7 +338,7 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
                       date.day.toString(),
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: isToday || isSelected ? FontWeight.bold : FontWeight.normal,
+                        fontWeight: isToday || isSelected ? FontWeight.w600 : FontWeight.normal,
                         color: isToday || isSelected ? colors['accent'] : colors['textColor'],
                       ),
                     ),
@@ -354,7 +349,7 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
                           langProvider.getText('vacation'),
                           style: TextStyle(
                             fontSize: 10,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: colors['workVacation'],
                           ),
                           textAlign: TextAlign.center,
@@ -364,8 +359,8 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
                           langProvider.getText('parental'),
                           style: TextStyle(
                             fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.purple,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.leave,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -374,7 +369,7 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
                           schedules[dateString]!['time']!.split('-')[0],
                           style: TextStyle(
                             fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: colors['textColor'],
                           ),
                           textAlign: TextAlign.center,
@@ -383,7 +378,7 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
                           schedules[dateString]!['time']!.split('-')[1],
                           style: TextStyle(
                             fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: colors['textColor'],
                           ),
                           textAlign: TextAlign.center,
@@ -441,6 +436,8 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
     final firstDay = DateTime(month.year, month.month, 1);
     final firstWeekday = firstDay.weekday;
 
+    final isWide = MediaQuery.of(context).size.width > 700;
+
     return Column(
       children: [
         Padding(
@@ -449,37 +446,39 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
             DateFormat('MMMM yyyy', locale).format(month),
             style: TextStyle(
               fontSize: 18, 
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: colors['textColor'], // Add explicit text color
             ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            children: [
+              for (final weekday in weekdayNames)
+                Expanded(
+                  child: Text(
+                    weekday,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: colors['muted'], fontSize: 13, fontWeight: FontWeight.w500),
+                  ),
+                ),
+            ],
           ),
         ),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 7,
-            childAspectRatio: 0.7, // Make boxes taller
+            childAspectRatio: isWide ? 1.4 : 0.7, // Taller boxes on narrow screens
             mainAxisSpacing: 4, // Add vertical spacing
             crossAxisSpacing: 4, // Add horizontal spacing
           ),
-          itemCount: 7 + daysInMonth + (firstWeekday - 1),
+          itemCount: daysInMonth + (firstWeekday - 1),
           itemBuilder: (context, index) {
-            if (index < 7) {
-              // Use translated weekday headers
-              final weekday = weekdayNames[index];
-              return Center(
-                child: Text(
-                  weekday,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: colors['textColor'], // Add explicit text color
-                  ),
-                ),
-              );
-            }
-
-            final dayIndex = index - 7 - (firstWeekday - 1);
+            final dayIndex = index - (firstWeekday - 1);
             if (dayIndex < 0 || dayIndex >= daysInMonth) {
               return Container(); // Empty cell
             }
@@ -511,7 +510,7 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
 
         // Fetch user info
         final userResponse = await http.get(
-          Uri.parse(ApiConstants.userById(int.parse(currentUserId!))),
+          Uri.parse(ApiConstants.userMe),
           headers: {
             'Authorization': 'Bearer $token'
           },
@@ -636,7 +635,7 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
               ? langProvider.getText('parental_leave_success_single')
               : '${langProvider.getText('parental_leave_success')} ($successCount ${langProvider.getText('days')})'
           ),
-          backgroundColor: Colors.green,
+          backgroundColor: AppColors.success,
         ),
       );
     } else if (successCount > 0 && failCount > 0) {
@@ -645,14 +644,14 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
           content: Text(
             '${langProvider.getText('parental_leave_partial')} ($successCount ${langProvider.getText('of')} ${selectedDates.length} ${langProvider.getText('days')})'
           ),
-          backgroundColor: Colors.orange,
+          backgroundColor: AppColors.warning,
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(langProvider.getText('parental_leave_failed')),
-          backgroundColor: Colors.red,
+          backgroundColor: AppColors.danger,
         ),
       );
     }
@@ -669,7 +668,7 @@ class _WorkerSchedulePageState extends State<WorkerSchedulePage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('Error: $e'),
-        backgroundColor: Colors.red,
+        backgroundColor: AppColors.danger,
       ),
     );
   } finally {
@@ -717,11 +716,11 @@ Future<void> _resetSelectedSchedules() async {
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: TextButton.styleFrom(
-                  foregroundColor: Colors.red,
+                  foregroundColor: AppColors.danger,
                 ),
                 child: Text(
                   langProvider.getText('reset'),
-                  style: const TextStyle(color: Colors.red),
+                  style: const TextStyle(color: AppColors.danger),
                 ),
               ),
             ],
@@ -800,14 +799,24 @@ Future<void> _resetSelectedSchedules() async {
               color: colors['background'],
               child: Stack(
                 children: [
-                  Column(
+                  ContentWidth(
+                    maxWidth: 880,
+                    child: Column(
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Column(
                           children: [
                             // Translate user selection dropdown
-                            DropdownButton<String>(
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              decoration: BoxDecoration(
+                                color: colors['cardBackground'],
+                                border: Border.all(color: colors['border']!),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: DropdownButton<String>(
+                              underline: const SizedBox.shrink(),
                               value: selectedUserId,
                               isExpanded: true,
                               hint: Text(langProvider.getText('select_worker'), 
@@ -831,13 +840,22 @@ Future<void> _resetSelectedSchedules() async {
                                 });
                                 await _fetchSchedules(); // Wait for new schedules
                               },
-                            ),
+                            )),
                             const SizedBox(height: 16),
                             // Year and Month selection row
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                DropdownButton<String>(
+                                Expanded(child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              decoration: BoxDecoration(
+                                color: colors['cardBackground'],
+                                border: Border.all(color: colors['border']!),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: DropdownButton<String>(
+                              underline: const SizedBox.shrink(),
+                              isExpanded: true,
                                   value: selectedYear,
                                   hint: Text(langProvider.getText('select_year'), 
                                             style: TextStyle(color: colors['textColor'])),
@@ -854,8 +872,18 @@ Future<void> _resetSelectedSchedules() async {
                                     });
                                     _fetchHolidays();
                                   },
-                                ),
-                                DropdownButton<String>(
+                                ))),
+                                const SizedBox(width: 12),
+                                Expanded(child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              decoration: BoxDecoration(
+                                color: colors['cardBackground'],
+                                border: Border.all(color: colors['border']!),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: DropdownButton<String>(
+                              underline: const SizedBox.shrink(),
+                              isExpanded: true,
                                   value: selectedMonth,
                                   hint: Text(langProvider.getText('select_month'), 
                                             style: TextStyle(color: colors['textColor'])),
@@ -882,7 +910,7 @@ Future<void> _resetSelectedSchedules() async {
                                       selectedMonth = newValue;
                                     });
                                   },
-                                ),
+                                ))),
                               ],
                             ),
 
@@ -895,7 +923,7 @@ Future<void> _resetSelectedSchedules() async {
                                 alignment: WrapAlignment.center,
                                 children: [
                                   _buildLegendItem(
-                                    Colors.purple, 
+                                    AppColors.leave, 
                                     langProvider.getText('parental')
                                   ),
                                   _buildLegendItem(
@@ -923,7 +951,7 @@ Future<void> _resetSelectedSchedules() async {
                         ),
                       ),
                     ],
-                  ),
+                  )),
                   
                   // Action buttons at bottom when dates are selected - styled exactly like admin_scheme_page
                   if (selectedDates.isNotEmpty)
@@ -939,14 +967,6 @@ Future<void> _resetSelectedSchedules() async {
                             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                             decoration: BoxDecoration(
                               color: colors['cardBackground'],
-                              boxShadow: [
-                                BoxShadow(
-                                  color: colors['textColor']!.withValues(alpha: 0.1),
-                                  spreadRadius: 1,
-                                  blurRadius: 5,
-                                  offset: const Offset(0, -3),
-                                ),
-                              ],
                             ),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
@@ -955,7 +975,7 @@ Future<void> _resetSelectedSchedules() async {
                                   '${selectedDates.length} ${langProvider.getText('dates_selected')}',
                                   style: TextStyle(
                                     fontSize: 16,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: colors['textColor'],
                                   ),
                                 ),
@@ -966,16 +986,9 @@ Future<void> _resetSelectedSchedules() async {
                                       child: ElevatedButton.icon(
                                         icon: const Icon(Icons.family_restroom),
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor: Colors.purple,
+                                          backgroundColor: AppColors.leave,
                                           foregroundColor: Colors.white,
                                           padding: const EdgeInsets.symmetric(vertical: 12),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(8),
-                                            side: BorderSide(
-                                              color: colors['textColor']!.withValues(alpha: 0.3),
-                                              width: 2,
-                                            ),
-                                          ),
                                         ),
                                         onPressed: isEditable && !isSubmitting ? _submitParentalLeave : null,
                                         label: isSubmitting 
@@ -1013,13 +1026,10 @@ Future<void> _resetSelectedSchedules() async {
                                 ElevatedButton(
                                   onPressed: isEditable ? _resetSelectedSchedules : null,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.red,
+                                    backgroundColor: AppColors.danger,
                                     foregroundColor: Colors.white,
                                     padding: const EdgeInsets.symmetric(vertical: 12),
                                     minimumSize: const Size(double.infinity, 0),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
                                   ),
                                   child: Text(langProvider.getText('reset')),
                                 ),
@@ -1028,7 +1038,7 @@ Future<void> _resetSelectedSchedules() async {
                                     padding: const EdgeInsets.only(top: 8.0),
                                     child: Text(
                                       langProvider.getText('view_only_warning'),
-                                      style: TextStyle(color: Colors.red, fontSize: 12),
+                                      style: TextStyle(color: AppColors.danger, fontSize: 12),
                                     ),
                                   ),
                               ],

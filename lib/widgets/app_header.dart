@@ -113,25 +113,35 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
     }
 
     return AppBar(
-      backgroundColor: colors['accent'],
+      backgroundColor: colors['background'],
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      shape: Border(bottom: BorderSide(color: colors['border']!)),
+      titleSpacing: 24,
       leading: leadingWidget,
-      title: Text(
-        userName.isEmpty ? companyName : '$companyName - $userName',
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: colors['textColor'],
-          fontSize: 16, // Reduced font size from default to fit better
+      title: Text.rich(
+        TextSpan(
+          text: companyName,
+          style: TextStyle(fontWeight: FontWeight.w600, color: colors['textColor']),
+          children: [
+            if (userName.isNotEmpty)
+              TextSpan(
+                text: '   $userName',
+                style: TextStyle(fontWeight: FontWeight.w400, color: colors['muted']),
+              ),
+          ],
         ),
+        style: const TextStyle(fontSize: 16),
         overflow: TextOverflow.ellipsis,
       ),
-      centerTitle: true,
+      centerTitle: false,
       actions: <Widget>[
         // Language toggle button
         IconButton(
           icon: Text(
             langProvider.currentLanguage.toUpperCase(),
             style: TextStyle(
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: colors['textColor'],
             ),
           ),
@@ -143,6 +153,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
         // ...existing actions...
         ...remainingActions,
         ...headerActions,
+        const SizedBox(width: 8),
       ],
     );
   }

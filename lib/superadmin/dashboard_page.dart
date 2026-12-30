@@ -112,7 +112,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   'Superadmin Dashboard',
                   style: TextStyle(
                     fontSize: 24, 
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: colors['textColor'],
                   ),
                   textAlign: TextAlign.center,
@@ -130,7 +130,6 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildCompanyManagementCard(Map<String, Color> colors) {
     return Card(
-      elevation: 4,
       margin: const EdgeInsets.all(8.0),
       color: colors['cardBackground'],
       child: InkWell(
@@ -153,7 +152,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 'Company Management',
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: colors['textColor'],
                 ),
                 textAlign: TextAlign.center,

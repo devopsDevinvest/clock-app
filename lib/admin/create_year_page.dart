@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../services/year_service.dart';
@@ -180,7 +181,7 @@ class _CreateYearPageState extends State<CreateYearPage> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: Colors.green,
+              backgroundColor: AppColors.success,
               content: Text(Provider.of<LanguageProvider>(context, listen: false).getText('year_created_successfully')),
             ),
           );
@@ -190,7 +191,7 @@ class _CreateYearPageState extends State<CreateYearPage> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.danger,
               content: Text(Provider.of<LanguageProvider>(context, listen: false).getText('error_creating_year')),
             ),
           );
@@ -251,7 +252,6 @@ class _CreateYearPageState extends State<CreateYearPage> {
     final langProvider = Provider.of<LanguageProvider>(context);
     
     return Card(
-      elevation: 2,
       color: colors['cardBackground'],
       child: Padding(
         padding: const EdgeInsets.all(14.0),
@@ -262,7 +262,7 @@ class _CreateYearPageState extends State<CreateYearPage> {
               langProvider.getText('ob_type_configs'),
               style: TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 color: colors['textColor'],
               ),
             ),
@@ -299,16 +299,9 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
   return AnimatedContainer(
     duration: const Duration(milliseconds: 300),
     decoration: BoxDecoration(
-      border: Border.all(color: Color.alphaBlend(colors['accent']!.withAlpha(76), colors['background']!)),
+      border: Border.all(color: colors['border']!),
       borderRadius: BorderRadius.circular(8),
       color: colors['cardBackground'],
-      boxShadow: [
-        BoxShadow(
-          color: Color.alphaBlend(obTypeColor.withAlpha(25), colors['background']!),
-          blurRadius: 5,
-          offset: const Offset(0, 2),
-        )
-      ],
     ),
     padding: const EdgeInsets.all(16),
     child: Column(
@@ -326,7 +319,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
               child: Text(
                 obType,
                 style: TextStyle(
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: obTypeColor,
                   fontSize: 14,
                 ),
@@ -352,7 +345,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                 langProvider.getText('base_multiplier'),
                 style: TextStyle(
                   fontSize: 13, 
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: colors['textColor'],
                 ),
               ),
@@ -361,7 +354,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                 width: 80,
                 height: 42,
                 decoration: BoxDecoration(
-                  border: Border.all(color: Color.alphaBlend(colors['accent']!.withAlpha(127), colors['background']!)),
+                  border: Border.all(color: colors['border']!),
                   borderRadius: BorderRadius.circular(6),
                   color: colors['background'],
                 ),
@@ -373,13 +366,12 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 15, 
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['accent'],
                         ),
                         decoration: InputDecoration(
                           isDense: true,
                           contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                          border: InputBorder.none,
                           hintStyle: TextStyle(color: Color.alphaBlend(colors['textColor']!.withAlpha(127), colors['background']!)),
                         ),
                         keyboardType: TextInputType.number,
@@ -408,8 +400,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                       child: Icon(
                         Icons.percent,
                         size: 16,
-                        // Fix: Use a contrasting color for the icon
-                        color: colors['textColor'],
+                        color: colors['onAccent'],
                       ),
                     ),
                   ],
@@ -433,7 +424,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                     langProvider.getText('time_ranges'),
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: colors['textColor'],
                     ),
                   ),
@@ -448,12 +439,8 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                 onPressed: () => _addTimeRange(obType),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: colors['accent'],
-                  foregroundColor: colors['textColor'],
+                  foregroundColor: colors['onAccent'],
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  elevation: 2,
                 ),
               ),
             ],
@@ -548,7 +535,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                           '${langProvider.getText('range')} ${index + 1}',
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: colors['textColor'],
                           ),
                         ),
@@ -591,7 +578,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(vertical: 8),
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: Color.alphaBlend(colors['accent']!.withAlpha(76), colors['background']!)),
+                                    border: Border.all(color: colors['border']!),
                                     borderRadius: BorderRadius.circular(4),
                                     color: colors['background'],
                                   ),
@@ -641,7 +628,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(vertical: 8),
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: Color.alphaBlend(colors['accent']!.withAlpha(76), colors['background']!)),
+                                    border: Border.all(color: colors['border']!),
                                     borderRadius: BorderRadius.circular(4),
                                     color: colors['background'],
                                   ),
@@ -692,7 +679,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                           // Reduced width - use a fraction of the available width
                           width: MediaQuery.of(context).size.width * 0.5,
                           decoration: BoxDecoration(
-                            border: Border.all(color: Color.alphaBlend(colors['accent']!.withAlpha(76), colors['background']!)),
+                            border: Border.all(color: colors['border']!),
                             borderRadius: BorderRadius.circular(4),
                             color: colors['background'],
                           ),
@@ -704,13 +691,12 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 15,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: colors['textColor'],
                                   ),
                                   decoration: const InputDecoration(
                                     isDense: true,
                                     contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                                    border: InputBorder.none,
                                   ),
                                   keyboardType: TextInputType.number,
                                   validator: (value) {
@@ -740,8 +726,7 @@ Widget _buildObTypeConfigCard(String obType, Map<String, Color> colors) {
                                   child: Icon(
                                     Icons.percent,
                                     size: 16,
-                                    // Fix: Use a contrasting color for the icon
-                                    color: colors['textColor'],
+                                    color: colors['onAccent'],
                                   ),
                                 ),
                               ),
@@ -776,8 +761,8 @@ Future<void> _selectTimeForTimeRange(String obType, int rangeIndex, String timeT
       primary: colors['accent']!,
       secondary: colors['accent']!,
       surface: colors['cardBackground']!,
-      error: colors['workSickLeave'] ?? Colors.red,
-      onPrimary: colors['textColor']!,
+      error: colors['workSickLeave'] ?? AppColors.danger,
+      onPrimary: colors['onAccent']!,
       onSecondary: colors['textColor']!,
       onSurface: colors['textColor']!,
       onError: Colors.white,
@@ -866,7 +851,7 @@ void _addTimeRange(String obType) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(langProvider.getText('time_range_added')),
-        backgroundColor: Colors.green,
+        backgroundColor: AppColors.success,
         duration: const Duration(seconds: 1),
       ),
     );
@@ -927,7 +912,6 @@ void _removeTimeRange(String obType, int rangeIndex) {
                       children: [
                         // Year selection
                         Card(
-                          elevation: 2,
                           color: colors['cardBackground'],
                           child: Padding(
                             padding: const EdgeInsets.all(16.0),
@@ -938,7 +922,7 @@ void _removeTimeRange(String obType, int rangeIndex) {
                                   langProvider.getText('year_information'),
                                   style: TextStyle(
                                     fontSize: 18,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: colors['textColor'],
                                   ),
                                 ),
@@ -953,8 +937,6 @@ void _removeTimeRange(String obType, int rangeIndex) {
                                   child: DropdownButtonFormField<int>(
                                     decoration: InputDecoration(
                                       labelText: langProvider.getText('year'),
-                                      border: const OutlineInputBorder(),
-                                      labelStyle: TextStyle(color: colors['textColor']),
                                       fillColor: colors['background'],
                                       filled: true,
                                     ),
@@ -987,8 +969,6 @@ void _removeTimeRange(String obType, int rangeIndex) {
                                 TextFormField(
                                   decoration: InputDecoration(
                                     labelText: langProvider.getText('default_vacation_days'),
-                                    border: const OutlineInputBorder(),
-                                    labelStyle: TextStyle(color: colors['textColor']),
                                     fillColor: colors['background'],
                                     filled: true,
                                   ),
@@ -1026,7 +1006,6 @@ void _removeTimeRange(String obType, int rangeIndex) {
 
                         // Public holidays section
                         Card(
-                          elevation: 2,
                           color: colors['cardBackground'],
                           child: Padding(
                             padding: const EdgeInsets.all(16.0),
@@ -1040,7 +1019,7 @@ void _removeTimeRange(String obType, int rangeIndex) {
                                       langProvider.getText('public_holidays'),
                                       style: TextStyle(
                                         fontSize: 18,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                         color: colors['textColor'],
                                       ),
                                     ),
@@ -1061,7 +1040,7 @@ void _removeTimeRange(String obType, int rangeIndex) {
                                   onPressed: () => _selectHoliday(),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: colors['accent'],
-                                    foregroundColor: colors['textColor'],
+                                    foregroundColor: colors['onAccent'],
                                   ),
                                 ),
 
@@ -1118,14 +1097,14 @@ void _removeTimeRange(String obType, int rangeIndex) {
                                               holidayType.replaceAll('OB', ''),
                                               style: TextStyle(
                                                 color: holidayColor,
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w600,
                                               ),
                                             ),
                                           ),
                                           title: Text(
                                             DateFormat('EEE, MMM d, yyyy').format(holidayDate),
                                             style: TextStyle(
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                               color: colors['textColor'],
                                             ),
                                           ),
@@ -1159,26 +1138,18 @@ void _removeTimeRange(String obType, int rangeIndex) {
                             height: 50,
                             child: ElevatedButton.icon(
                               onPressed: _createYear,
-                              icon: Icon(Icons.save, color: colors['textColor']),
+                              icon: Icon(Icons.save, color: colors['onAccent']),
                               label: Text(
                                 langProvider.getText('create_year'),
                                 style: TextStyle(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: colors['textColor'],
+                                  fontWeight: FontWeight.w600,
+                                  color: colors['onAccent'],
                                 ),
                               ),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: colors['accent'],
-                                side: BorderSide(
-                                  color: Color.alphaBlend(colors['textColor']!.withAlpha(76), colors['background']!),
-                                  width: 2.0,
-                                ),
                                 padding: const EdgeInsets.symmetric(vertical: 12),
-                                elevation: 3,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
                               ),
                             ),
                           ),
@@ -1208,8 +1179,8 @@ void _removeTimeRange(String obType, int rangeIndex) {
         primary: colors['accent']!,
         secondary: colors['accent']!,
         surface: colors['cardBackground']!,
-        error: Colors.red,
-        onPrimary: colors['textColor']!,
+        error: AppColors.danger,
+        onPrimary: colors['onAccent']!,
         onSecondary: colors['textColor']!,
         onSurface: colors['textColor']!,
         onError: Colors.white,
@@ -1258,7 +1229,7 @@ void _removeTimeRange(String obType, int rangeIndex) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(langProvider.getText('this_date_already')),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppColors.warning,
             ),
           );
         }
@@ -1273,7 +1244,7 @@ void _removeTimeRange(String obType, int rangeIndex) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(langProvider.getText('override_saturday')),
-              backgroundColor: Colors.blue,
+              backgroundColor: AppColors.info,
               duration: const Duration(seconds: 3),
             ),
           );
@@ -1285,7 +1256,7 @@ void _removeTimeRange(String obType, int rangeIndex) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(langProvider.getText('override_sunday')),
-              backgroundColor: Colors.blue,
+              backgroundColor: AppColors.info,
               duration: const Duration(seconds: 3),
             ),
           );
@@ -1322,7 +1293,7 @@ void _removeTimeRange(String obType, int rangeIndex) {
                 padding: const EdgeInsets.only(top: 8.0),
                 child: Text(
                   langProvider.getText('holiday_default_info'),
-                  style: const TextStyle(color: Colors.blue, fontSize: 12),
+                  style: const TextStyle(color: AppColors.info, fontSize: 12),
                 ),
               ),
               if (selectedDate.weekday == 6)
@@ -1330,14 +1301,13 @@ void _removeTimeRange(String obType, int rangeIndex) {
                   padding: const EdgeInsets.only(top: 8.0),
                   child: Text(
                     langProvider.getText('saturday_override_info'),
-                    style: const TextStyle(color: Colors.blue, fontSize: 12),
+                    style: const TextStyle(color: AppColors.info, fontSize: 12),
                   ),
                 ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
                 decoration: InputDecoration(
                   labelText: langProvider.getText('holiday_type'),
-                  border: const OutlineInputBorder(),
                 ),
                 value: tempSelectedType,
                 items: _holidayTypeOptions.map((String type) {

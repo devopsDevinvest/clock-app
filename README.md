@@ -10,6 +10,10 @@ I built this in 2025 as a full-stack project. It is not in production use.
 | --- | --- |
 | ![Admin page](docs/screenshots/admin.png) | ![Monthly summary](docs/screenshots/summary.png) |
 
+| Clocking in | Sign in |
+| --- | --- |
+| ![Worker home page with a clock and a Clock In button](docs/screenshots/worker.png) | ![Login page](docs/screenshots/login.png) |
+
 ## Features
 
 **Workers**
@@ -25,7 +29,7 @@ I built this in 2025 as a full-stack project. It is not in production use.
 **Superadmins**
 - Manage companies, worker limits and trial periods
 
-The interface is available in Swedish and English and adapts to mobile and desktop screens. New companies can start a 30-day trial from the app.
+The interface is available in Swedish and English and adapts to mobile and desktop screens, with a light and a dark theme. New companies can start a 30-day trial from the app.
 
 ## Tech stack
 

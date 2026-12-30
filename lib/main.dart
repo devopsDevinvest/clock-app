@@ -1,3 +1,6 @@
+import 'widgets/clock_dial.dart';
+import 'widgets/content_width.dart';
+import 'theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -40,20 +43,8 @@ class MyApp extends StatelessWidget {
     
     return MaterialApp(
       title: languageProvider.getText('clock_app'),
-      theme: ThemeData(
-        colorScheme: ColorScheme.light(
-          primary: themeProvider.colors['accent']!,
-          secondary: themeProvider.colors['accent']!,
-          background: themeProvider.colors['background']!,
-          surface: themeProvider.colors['cardBackground']!,
-          onPrimary: themeProvider.colors['textColor']!,
-          onSurface: themeProvider.colors['textColor']!,
-          onBackground: themeProvider.colors['textColor']!,
-        ),
-        scaffoldBackgroundColor: themeProvider.colors['background'],
-        cardColor: themeProvider.colors['cardBackground'],
-        useMaterial3: true,
-      ),
+      debugShowCheckedModeBanner: false,
+      theme: buildAppTheme(themeProvider.colors, isDark: themeProvider.isDarkMode),
       home: const LoginPage(),
     );
   }
@@ -380,9 +371,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                   .copyWith(alwaysUse24HourFormat: true),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
-                                  colorScheme: ColorScheme.dark(
+                                  colorScheme: Theme.of(context).colorScheme.copyWith(
                                     primary: colors['accent']!,
-                                    onPrimary: colors['textColor']!,
+                                    onPrimary: colors['onAccent']!,
                                     surface: colors['cardBackground']!,
                                     onSurface: colors['textColor']!,
                                   ),
@@ -422,9 +413,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                   .copyWith(alwaysUse24HourFormat: true),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
-                                  colorScheme: ColorScheme.dark(
+                                  colorScheme: Theme.of(context).colorScheme.copyWith(
                                     primary: colors['accent']!,
-                                    onPrimary: colors['textColor']!,
+                                    onPrimary: colors['onAccent']!,
                                     surface: colors['cardBackground']!,
                                     onSurface: colors['textColor']!,
                                   ),
@@ -587,9 +578,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                   .copyWith(alwaysUse24HourFormat: true),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
-                                  colorScheme: ColorScheme.dark(
+                                  colorScheme: Theme.of(context).colorScheme.copyWith(
                                     primary: colors['accent']!,
-                                    onPrimary: colors['textColor']!,
+                                    onPrimary: colors['onAccent']!,
                                     surface: colors['cardBackground']!,
                                     onSurface: colors['textColor']!,
                                   ),
@@ -629,9 +620,9 @@ class _MyHomePageState extends State<MyHomePage> {
                                   .copyWith(alwaysUse24HourFormat: true),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
-                                  colorScheme: ColorScheme.dark(
+                                  colorScheme: Theme.of(context).colorScheme.copyWith(
                                     primary: colors['accent']!,
-                                    onPrimary: colors['textColor']!,
+                                    onPrimary: colors['onAccent']!,
                                     surface: colors['cardBackground']!,
                                     onSurface: colors['textColor']!,
                                   ),
@@ -757,9 +748,6 @@ class _MyHomePageState extends State<MyHomePage> {
     final colors = themeProvider.colors;
     final langProvider = Provider.of<LanguageProvider>(context);
     
-    // Get screen size to ensure content fills available space
-    final screenSize = MediaQuery.of(context).size;
-    
     return PopScope(
       canPop: false, // Prevent back navigation
       onPopInvoked: (didPop) {
@@ -776,369 +764,156 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
         body: isLoading
             ? Center(child: CircularProgressIndicator(color: colors['accent']))
-            : Container(
-                color: colors['background'],
-                child: SafeArea(
-                  child: SingleChildScrollView(
-                    child: ConstrainedBox( // Add this to ensure content fills screen
-                      constraints: BoxConstraints(
-                        minHeight: screenSize.height - 
-                                  AppBar().preferredSize.height -
-                                  MediaQuery.of(context).padding.top -
-                                  MediaQuery.of(context).padding.bottom,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min, // Allow column to shrink
-                          children: <Widget>[
-                            // Schedule button moved from header to body
-                            Card(
-                              color: colors['accent'],
-                              elevation: 3,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                                side: BorderSide(
-                                  color: colors['textColor']!.withValues(alpha: 0.3),
-                                  width: 2.0,
-                                ),
-                              ),
-                              child: InkWell(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => const WorkerSchedulePage()),
-                                  );
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 12.0),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.calendar_month,
-                                        color: colors['textColor'],
-                                        size: 26,
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Text(
-                                        langProvider.getText('view_edit_schedule'),
-                                        style: TextStyle(
-                                          color: colors['textColor'],
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+            : SafeArea(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 32, 16, 32),
+                  child: ContentWidth(
+                    maxWidth: 560,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildClockCard(colors, langProvider),
+                        const SizedBox(height: 32),
+                        Text(
+                          langProvider.getText('report_absence'),
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: colors['textColor']),
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: _reportSickLeave,
+                                icon: Icon(Icons.medical_services_outlined,
+                                    size: 20, color: colors['workSickLeave']),
+                                label: Text(langProvider.getText('sick_leave')),
                               ),
                             ),
-                            
-                            const SizedBox(height: 16),
-                            
-                            // Clock status card - increased size
-                            Card(
-                              elevation: 4,
-                              color: colors['cardBackground'],
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(18), // Slightly larger corners
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(24.0), // Increased padding (was 16)
-                                child: Column(
-                                  children: [
-                                    Text(
-                                      isClockedIn
-                                          ? langProvider.getText('currently_working')
-                                          : langProvider.getText('not_clocked_in'),
-                                      style: TextStyle(
-                                        fontSize: 24, // Larger text (was 20)
-                                        fontWeight: FontWeight.bold,
-                                        color: isClockedIn
-                                            ? colors['accent']
-                                            : colors['textColor']!.withValues(alpha: 0.6),
-                                      ),
-                                    ),
-                                    if (isClockedIn)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 12.0), // Slightly more spacing (was 8)
-                                        child: Text(
-                                          '${langProvider.getText('since')} $clockInTime',
-                                          style: TextStyle(
-                                            fontSize: 18, // Larger text (was 16)
-                                            color: colors['textColor']!.withValues(alpha: 0.6),
-                                          ),
-                                        ),
-                                      ),
-                                    const SizedBox(height: 28), // More vertical space (was 20)
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: ElevatedButton(
-                                            onPressed:
-                                                isClockedIn ? null : _clockIn,
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: isClockedIn
-                                                  ? colors['cardBackground']
-                                                  : colors['accent'],
-                                              foregroundColor: colors['textColor'],
-                                              side: BorderSide(
-                                                color: colors['textColor']!.withValues(alpha: 0.3),
-                                                width: 2.0,
-                                              ),
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 20, horizontal: 8), // Add horizontal padding
-                                              elevation: isClockedIn ? 0 : 3,
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                              ),
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Icon(
-                                                  Icons.login,
-                                                  color: isClockedIn
-                                                      ? colors['textColor']!.withValues(alpha: 0.6)
-                                                      : colors['textColor'],
-                                                  size: 24, // Slightly smaller icon for better fit
-                                                ),
-                                                const SizedBox(width: 8), // Less spacing for small screens
-                                                Flexible(
-                                                  child: FittedBox( // Use FittedBox to scale text down if needed
-                                                    fit: BoxFit.scaleDown,
-                                                    child: Text(
-                                                      langProvider.getText('clock_in'),
-                                                      style: TextStyle(
-                                                        fontSize: 16, // Slightly smaller base font
-                                                        fontWeight: FontWeight.bold,
-                                                        color: isClockedIn
-                                                          ? colors['textColor']!.withValues(alpha: 0.6)
-                                                          : colors['textColor'],
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 16),
-                                        Expanded(
-                                          child: ElevatedButton(
-                                            onPressed:
-                                                isClockedIn ? _clockOut : null,
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: isClockedIn
-                                                  ? colors['accent']
-                                                  : colors['cardBackground'],
-                                              foregroundColor: colors['textColor'],
-                                              side: BorderSide(
-                                                color: colors['textColor']!.withValues(alpha: 0.3),
-                                                width: 2.0,
-                                              ),
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 20, horizontal: 8), // Add horizontal padding
-                                              elevation: isClockedIn ? 3 : 0,
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                              ),
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Icon(
-                                                  Icons.logout,
-                                                  color: isClockedIn
-                                                      ? colors['textColor']
-                                                      : colors['textColor']!.withValues(alpha: 0.6),
-                                                  size: 24, // Slightly smaller icon for better fit
-                                                ),
-                                                const SizedBox(width: 8), // Less spacing for small screens
-                                                Flexible(
-                                                  child: FittedBox( // Use FittedBox to scale text down if needed
-                                                    fit: BoxFit.scaleDown,
-                                                    child: Text(
-                                                      langProvider.getText('clock_out'),
-                                                      style: TextStyle(
-                                                        fontSize: 16, // Slightly smaller base font
-                                                        fontWeight: FontWeight.bold,
-                                                        color: isClockedIn
-                                                          ? colors['textColor']
-                                                          : colors['textColor']!.withValues(alpha: 0.6),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: _reportVAB,
+                                icon: Icon(Icons.child_care,
+                                    size: 20, color: colors['workVAB']),
+                                label: Text(langProvider.getText('vab_time')),
                               ),
                             ),
-
-                            // Reduced spacing between clock card and absence card
-                            const SizedBox(height: 16),
-
-                            // Absence reporting card
-                            Card(
-                              elevation: 3,
-                              color: colors['cardBackground'],
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(12.0),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      langProvider.getText('report_absence'),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                        color: colors['textColor'],
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: ElevatedButton.icon(
-                                            icon: Icon(
-                                              Icons.medical_services,
-                                              color: colors['textColor'],
-                                              size: 20,
-                                            ),
-                                            label: Text(
-                                              langProvider.getText('sick_leave'),
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: colors['textColor']),
-                                            ),
-                                            onPressed: _reportSickLeave,
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: colors['accent'],
-                                              side: BorderSide(
-                                                color: colors['textColor']!.withValues(alpha: 0.3),
-                                                width: 2.0,
-                                              ),
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 12),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: ElevatedButton.icon(
-                                            icon: Icon(
-                                              Icons.child_care,
-                                              color: colors['textColor'],
-                                              size: 20,
-                                            ),
-                                            label: Text(
-                                              langProvider.getText('vab_time'),
-                                              style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: colors['textColor']),
-                                            ),
-                                            onPressed: _reportVAB,
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: colors['accent'],
-                                              side: BorderSide(
-                                                color: colors['textColor']!.withValues(alpha: 0.3),
-                                                width: 2.0,
-                                              ),
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 12),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-
-                            // Add a fixed height SizedBox instead of Spacer since we're in a ScrollView now
-                            const SizedBox(height: 40),
-
-                            // History button
-                            Card(
-                              elevation: 4,
-                              color: colors['accent'],
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                                side: BorderSide(
-                                  color: colors['textColor']!.withValues(alpha: 0.3),
-                                  width: 2.0,
-                                ),
-                              ),
-                              child: InkWell(
-                                onTap: () async {
-                                  await _fetchWorkTimes();
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) =>
-                                          WorkTimesPage(workTimes: workTimes),
-                                    ),
-                                  );
-                                },
-                                borderRadius: BorderRadius.circular(16),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(20.0),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.history,
-                                        color: colors['textColor'],
-                                        size: 28,
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Text(
-                                        langProvider.getText('view_work_history'),
-                                        style: TextStyle(
-                                          color: colors['textColor'],
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 16),
                           ],
                         ),
-                      ),
+                        const SizedBox(height: 32),
+                        Card(
+                          margin: EdgeInsets.zero,
+                          child: Column(
+                            children: [
+                              _buildNavigationRow(
+                                colors,
+                                icon: Icons.calendar_month_outlined,
+                                label: langProvider.getText('view_edit_schedule'),
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => const WorkerSchedulePage()),
+                                ),
+                              ),
+                              const Divider(),
+                              _buildNavigationRow(
+                                colors,
+                                icon: Icons.history,
+                                label: langProvider.getText('view_work_history'),
+                                onTap: () async {
+                                  await _fetchWorkTimes();
+                                  if (!mounted) return;
+                                  Navigator.push(
+                                    this.context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            WorkTimesPage(workTimes: workTimes)),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
       ),
+    );
+  }
+
+  Widget _buildClockCard(Map<String, Color> colors, LanguageProvider langProvider) {
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: isClockedIn ? AppColors.success : colors['muted'],
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    isClockedIn
+                        ? '${langProvider.getText('currently_working')}, '
+                            '${langProvider.getText('since').toLowerCase()} ${clockInTime.split(' ').last}'
+                        : langProvider.getText('not_clocked_in'),
+                    style: TextStyle(color: colors['muted'], fontSize: 15),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 28),
+            ClockDial(
+              size: 200,
+              color: colors['muted']!,
+              handColor: isClockedIn ? colors['accent']! : colors['textColor']!,
+            ),
+            const SizedBox(height: 32),
+            SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: ElevatedButton.icon(
+                onPressed: isClockedIn ? _clockOut : _clockIn,
+                icon: Icon(isClockedIn ? Icons.logout : Icons.login, size: 20),
+                label: Text(
+                  langProvider.getText(isClockedIn ? 'clock_out' : 'clock_in'),
+                  style: const TextStyle(fontSize: 16),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNavigationRow(
+    Map<String, Color> colors, {
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      leading: Icon(icon, color: colors['accent']),
+      title: Text(label,
+          style: TextStyle(color: colors['textColor'], fontWeight: FontWeight.w500)),
+      trailing: Icon(Icons.chevron_right, color: colors['muted']),
+      onTap: onTap,
     );
   }
 }

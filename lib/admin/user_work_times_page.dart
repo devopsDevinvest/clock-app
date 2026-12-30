@@ -1,3 +1,5 @@
+import '../widgets/content_width.dart';
+import '../widgets/monthly_summary.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -503,7 +505,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                 _localizeMonthYearHeader(monthKey, locale),
                 style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: colors['textColor'],
                 ),
               ),
@@ -512,8 +514,8 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Divider(
-                color: colors['accent'],
-                thickness: 2,
+                color: colors['border'],
+                height: 24,
               ),
             ),
             
@@ -527,9 +529,9 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: screenWidth > 1200 ? 3 : 2,  // 3 columns on very wide screens, 2 on medium
-                      childAspectRatio: 2.2,  // Adjust this ratio based on your card content
+                      mainAxisExtent: 176,
                       crossAxisSpacing: 16,
-                      mainAxisSpacing: 16,
+                      mainAxisSpacing: 0,
                     ),
                     itemCount: monthWorkTimes.length,
                     itemBuilder: (context, index) => _buildWorkTimeCard(monthWorkTimes[index], isWideScreen),
@@ -596,25 +598,12 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
         color: colors['cardBackground'],
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: typeColor.withValues(alpha: 0.5), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: typeColor.withValues(alpha: 0.1),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
       );
     } else {
       cardDecoration = BoxDecoration(
         color: colors['cardBackground'],
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        border: Border.all(color: colors['border']!),
       );
     }
     
@@ -637,15 +626,15 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: colors['accent'],
-                          borderRadius: BorderRadius.circular(16),
+                          color: colors['background'],
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           formattedDate,
                           style: TextStyle(
                             color: colors['textColor'],
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
@@ -677,7 +666,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                               style: TextStyle(
                                 color: typeColor,
                                 fontSize: 12,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
@@ -748,7 +737,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                                     durationText,
                                     style: TextStyle(
                                       fontSize: 14,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color: colors['textColor'],
                                     ),
                                   ),
@@ -790,7 +779,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                                     ? themeProvider.getWorkTimeTypeColor('ob2')
                                     : themeProvider.getWorkTimeTypeColor('ob3'),
                             fontSize: 10,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
@@ -811,15 +800,15 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: colors['accent'],
-                        borderRadius: BorderRadius.circular(16),
+                        color: colors['background'],
+                        borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
                         formattedDate,
                         style: TextStyle(
                           color: colors['textColor'],
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -867,7 +856,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                                       style: TextStyle(
                                         color: typeColor,
                                         fontSize: 12,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                   ],
@@ -904,7 +893,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                                               ? themeProvider.getWorkTimeTypeColor('ob2')
                                               : themeProvider.getWorkTimeTypeColor('ob3'),
                                       fontSize: 10,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                 ),
@@ -978,7 +967,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                                         durationText,
                                         style: TextStyle(
                                           fontSize: 16,
-                                          fontWeight: FontWeight.bold,
+                                          fontWeight: FontWeight.w600,
                                           color: colors['textColor'],
                                         ),
                                       ),
@@ -998,248 +987,23 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
     );
   }
 
-  // Helper widget to create section headers
-  Widget _buildSectionHeader(String title) {
-    final colors = Provider.of<ThemeProvider>(context, listen: false).colors;
-    
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
-      child: Text(
-        title,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          fontSize: 16,
-          color: colors['textColor']!.withValues(alpha: 0.7),
-        ),
-      ),
-    );
-  }
 
-  // Updated summary row with icon and better formatting
-  Widget _buildSummaryRow(
-      String label, double hours, IconData icon, Color color) {
-    final colors = Provider.of<ThemeProvider>(context, listen: false).colors;
-    Provider.of<LanguageProvider>(context, listen: false);
-    
-    final int wholeHours = hours.floor();
-    final int minutes = ((hours - wholeHours) * 60).round();
-    final String formattedTime =
-        '$wholeHours h ${minutes.toString().padLeft(2, '0')} min';
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            color: color,
-            size: 20,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              label,
-              style: TextStyle(color: colors['textColor']),
-            ),
-          ),
-          Text(
-            formattedTime,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: colors['textColor'],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   // Updated monthly summary container with scrollable layout
   Widget _buildMonthlySummaryContainer() {
-    final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
-    final colors = themeProvider.colors;
-    final totalsByType = _calculateTotalsByType();
-    final bool hasData = _hasDataForSelectedMonth();
     final langProvider = Provider.of<LanguageProvider>(context);
+    final totalsByType = _calculateTotalsByType();
 
-    return Card(
-      elevation: 4,
-      margin: const EdgeInsets.only(bottom: 16.0, left: 16.0, right: 16.0),
-      color: colors['cardBackground'],
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
-      child: Column(
-        mainAxisSize: MainAxisSize.min, // Don't expand to fill the parent
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header container remains outside scrollview
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16.0),
-            decoration: BoxDecoration(
-              color: colors['accent'],
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(12.0),
-                topRight: Radius.circular(12.0),
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.bar_chart,
-                  color: colors['textColor'],
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    '${langProvider.getText('monthly_summary')} ${widget.userName}',
-                    style: TextStyle(
-                      color: colors['textColor'],
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (!hasData)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: colors['textColor']!.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      langProvider.getText('no_data'),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: colors['textColor'],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-
-          // Content area - removed Expanded so we can scroll properly
-          !hasData
-            // If there's no data, show a placeholder message
-            ? Container(
-                padding: const EdgeInsets.all(32.0),
-                alignment: Alignment.center,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.hourglass_empty,
-                      size: 48,
-                      color: colors['textColor']!.withValues(alpha: 0.4),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      '${langProvider.getText('no_work_data_for')} ${selectedMonth ?? ""} ${selectedYear ?? ""}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: colors['textColor']!.withValues(alpha: 0.6),
-                        fontSize: 16,
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            // When there is data, show scrollable content
-            : Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Regular Time Section
-                    _buildSectionHeader(langProvider.getText('regular_time')),
-                    _buildSummaryRow(
-                      langProvider.getText('total_hours'),
-                      monthlySummary['total_time'],
-                      Icons.access_time,
-                      colors['accent']!,
-                    ),
-                    Divider(height: 24, color: colors['textColor']!.withValues(alpha: 0.2)),
-
-                    // OB Time Section
-                    _buildSectionHeader(langProvider.getText('overtime_categories')),
-                    _buildSummaryRow(
-                      langProvider.getText('ob1_time'),
-                      monthlySummary['ob1_time'],
-                      Icons.monetization_on,
-                      themeProvider.getWorkTimeTypeColor('ob1'),
-                    ),
-                    _buildSummaryRow(
-                      langProvider.getText('ob2_time'),
-                      monthlySummary['ob2_time'],
-                      Icons.monetization_on,
-                      themeProvider.getWorkTimeTypeColor('ob2'),
-                    ),
-                    _buildSummaryRow(
-                      langProvider.getText('ob3_time'),
-                      monthlySummary['ob3_time'],
-                      Icons.monetization_on,
-                      themeProvider.getWorkTimeTypeColor('ob3'),
-                    ),
-                    Divider(height: 24, color: colors['textColor']!.withValues(alpha: 0.2)),
-
-                    // Leave Section
-                    _buildSectionHeader(langProvider.getText('leave')),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.beach_access,
-                            color: themeProvider.getWorkTimeTypeColor('vacation'),
-                            size: 20,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              langProvider.getText('vacation_days'),
-                              style: TextStyle(color: colors['textColor']),
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: themeProvider.getWorkTimeTypeColor('vacation').withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Text(
-                              '$vacationDays ${langProvider.getText('days')}',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: themeProvider.getWorkTimeTypeColor('vacation')),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    _buildSummaryRow(
-                      langProvider.getText('sick_leave'),
-                      totalsByType['sick_leave']!.inHours.toDouble() +
-                          (totalsByType['sick_leave']!.inMinutes.remainder(60) /
-                              60),
-                      Icons.medical_services,
-                      themeProvider.getWorkTimeTypeColor('sick_leave'),
-                    ),
-                    _buildSummaryRow(
-                      langProvider.getText('vab_time'),
-                      totalsByType['vab']!.inHours.toDouble() +
-                          (totalsByType['vab']!.inMinutes.remainder(60) / 60),
-                      Icons.child_care,
-                      themeProvider.getWorkTimeTypeColor('vab'),
-                    ),
-                  ],
-                ),
-              ),
-        ],
-      ),
+    return MonthlySummary(
+      title: '${langProvider.getText('monthly_summary')} ${widget.userName}',
+      hasData: _hasDataForSelectedMonth(),
+      emptyText: '${langProvider.getText('no_work_data_for')} ${selectedMonth ?? ""} ${selectedYear ?? ""}',
+      summary: monthlySummary,
+      vacationDays: vacationDays,
+      sickLeave: totalsByType['sick_leave']!,
+      vab: totalsByType['vab']!,
     );
   }
 
@@ -1259,7 +1023,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: colors['textColor']!.withValues(alpha: 0.3),
+          color: colors['border']!,
         ),
         color: colors['cardBackground'],
       ),
@@ -1349,16 +1113,12 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
           ? Center(child: CircularProgressIndicator(color: colors['accent']))
           : Container(
               color: colors['background'],
-              child: Column(
+              child: ContentWidth(child: Column(
                 children: [
                   // Styled control card
                   Card(
                     margin: const EdgeInsets.all(16.0),
-                    elevation: 2,
                     color: colors['cardBackground'],
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
                     child: Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
@@ -1429,36 +1189,6 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                                 }
                               });
                             },
-                            style: ButtonStyle(
-                              backgroundColor:
-                                  WidgetStateProperty.resolveWith<Color>(
-                                (Set<WidgetState> states) {
-                                  if (states.contains(WidgetState.selected)) {
-                                    return colors['accent']!;
-                                  }
-                                  return colors['cardBackground']!;
-                                },
-                              ),
-                              foregroundColor:
-                                  WidgetStateProperty.resolveWith<Color>(
-                                (Set<WidgetState> states) {
-                                  if (states.contains(WidgetState.selected)) {
-                                    return colors['textColor']!;
-                                  }
-                                  return colors['textColor']!.withValues(alpha: 0.7);
-                                },
-                              ),
-                              // Add icon color property to ensure icons are white when selected
-                              iconColor:
-                                  WidgetStateProperty.resolveWith<Color>(
-                                (Set<WidgetState> states) {
-                                  if (states.contains(WidgetState.selected)) {
-                                    return colors['textColor']!;
-                                  }
-                                  return colors['textColor']!.withValues(alpha: 0.7);
-                                },
-                              ),
-                            ),
                           ),
                         ],
                       ),
@@ -1485,7 +1215,7 @@ class UserWorkTimesPageState extends State<UserWorkTimesPage> {
                     ),
                   ),
                 ],
-              ),
+              )),
             ),
     );
   }

@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
@@ -135,7 +136,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('No users found for this company'),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppColors.warning,
             ),
           );
         }
@@ -145,7 +146,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error fetching users: $e'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -220,7 +221,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Worker limit updated successfully'),
-              backgroundColor: Colors.green,
+              backgroundColor: AppColors.success,
             ),
           );
         }
@@ -233,7 +234,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error: $e'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -280,7 +281,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('User role updated to $newRole'),
-              backgroundColor: Colors.green,
+              backgroundColor: AppColors.success,
             ),
           );
         }
@@ -292,7 +293,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error: $e'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -341,7 +342,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('User details updated successfully'),
-              backgroundColor: Colors.green,
+              backgroundColor: AppColors.success,
             ),
           );
         }
@@ -353,7 +354,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error: $e'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -390,7 +391,6 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                     children: [
                       // Company Info Section
                       Card(
-                        elevation: 4,
                         margin: const EdgeInsets.only(bottom: 24.0),
                         color: colors['cardBackground'],
                         child: Padding(
@@ -402,7 +402,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                                 'Company Information',
                                 style: TextStyle(
                                   fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                   color: colors['textColor'],
                                 ),
                               ),
@@ -411,7 +411,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                                 children: [
                                   Text('Company ID: ',
                                       style: TextStyle(
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                         color: colors['textColor'],
                                       )),
                                   Text(widget.company['id'].toString(),
@@ -425,7 +425,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                                 'Worker Limit',
                                 style: TextStyle(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                   color: colors['textColor'],
                                 ),
                               ),
@@ -437,8 +437,6 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                                       controller: _workerLimitController,
                                       decoration: InputDecoration(
                                         labelText: 'Maximum Workers',
-                                        border: const OutlineInputBorder(),
-                                        labelStyle: TextStyle(color: colors['textColor']),
                                       ),
                                       style: TextStyle(color: colors['textColor']),
                                       keyboardType: TextInputType.number,
@@ -449,7 +447,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                                     onPressed: _updateWorkerLimit,
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: colors['accent'],
-                                      foregroundColor: colors['textColor'],
+                                      foregroundColor: colors['onAccent'],
                                     ),
                                     child: const Text('Update'),
                                   ),
@@ -460,8 +458,8 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                                 'Current worker count: ${_users.where((user) => user['role'] == 'worker').length}/$_workerLimit',
                                 style: TextStyle(
                                   color: _users.where((user) => user['role'] == 'worker').length >= _workerLimit
-                                      ? Colors.red
-                                      : Colors.green,
+                                      ? AppColors.danger
+                                      : AppColors.success,
                                 ),
                               ),
                             ],
@@ -474,7 +472,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                         'Users',
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                       ),
@@ -508,8 +506,6 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                                         decoration: InputDecoration(
                                           labelText: 'Search workers',
                                           prefixIcon: Icon(Icons.search, color: colors['accent']),
-                                          border: const OutlineInputBorder(),
-                                          labelStyle: TextStyle(color: colors['textColor']),
                                         ),
                                         style: TextStyle(color: colors['textColor']),
                                       ),
@@ -709,8 +705,6 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                   controller: _emailController,
                   decoration: InputDecoration(
                     labelText: 'Email',
-                    border: const OutlineInputBorder(),
-                    labelStyle: TextStyle(color: colors['textColor']),
                   ),
                   style: TextStyle(color: colors['textColor']),
                   keyboardType: TextInputType.emailAddress,
@@ -720,8 +714,6 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
                   controller: _passwordController,
                   decoration: InputDecoration(
                     labelText: 'New Password (leave empty to keep unchanged)',
-                    border: const OutlineInputBorder(),
-                    labelStyle: TextStyle(color: colors['textColor']),
                   ),
                   style: TextStyle(color: colors['textColor']),
                   obscureText: true,
@@ -745,7 +737,7 @@ class CompanyDetailPageState extends State<CompanyDetailPage> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: colors['accent'],
-                foregroundColor: colors['textColor'],
+                foregroundColor: colors['onAccent'],
               ),
               child: const Text('Save'),
             ),

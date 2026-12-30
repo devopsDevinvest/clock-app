@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -600,8 +601,8 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
         surface: colors['cardBackground']!,
         // Remove deprecated surfaceVariant and just use surface
         // surfaceVariant: colors['cardBackground']!,
-        error: Colors.red,
-        onPrimary: colors['textColor']!,
+        error: AppColors.danger,
+        onPrimary: colors['onAccent']!,
         onSecondary: colors['textColor']!,
         onSurface: colors['textColor']!,
         // Remove deprecated onSurfaceVariant too
@@ -690,7 +691,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                       Container(
                         padding: const EdgeInsets.all(16.0),
                         decoration: BoxDecoration(
-                          color: colors['accent']!.withValues(alpha: 0.2),
+                          color: colors['accent']!.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
@@ -708,7 +709,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                                   langProvider.getText('generate_report'),
                                   style: TextStyle(
                                     fontSize: 18,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: colors['textColor'],
                                   ),
                                 ),
@@ -733,7 +734,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                         langProvider.getText('select_worker_label'),
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                       ),
@@ -773,7 +774,6 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                                         return AlertDialog(
                                           backgroundColor: colors['cardBackground'],
                                           contentPadding: const EdgeInsets.all(8),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                           title: Text(langProvider.getText('select_worker'), style: TextStyle(color: colors['textColor'])),
                                           content: SizedBox(
                                             width: 350,
@@ -788,10 +788,6 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                                                     filled: true,
                                                     fillColor: colors['cardBackground'], // Replace background with cardBackground
                                                     contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                                                    border: OutlineInputBorder(
-                                                      borderRadius: BorderRadius.circular(8),
-                                                      borderSide: BorderSide(color: colors['accent']!, width: 1),
-                                                    ),
                                                     hintStyle: TextStyle(color: colors['textColor']!.withValues(alpha: 0.5)),
                                                   ),
                                                   style: TextStyle(color: colors['textColor']),
@@ -847,7 +843,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                           decoration: BoxDecoration(
                             color: colors['cardBackground'],
                             border: Border.all(
-                              color: colors['accent']!.withValues(alpha: 0.5),
+                              color: colors['border']!,
                             ),
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -877,7 +873,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                         langProvider.getText('select_date_range'),
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                       ),
@@ -891,7 +887,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: colors['accent']!.withValues(alpha: 0.5),
+                              color: colors['border']!,
                             ),
                             color: colors['cardBackground'],
                           ),
@@ -917,7 +913,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                                     DateFormat('yyyy-MM-dd').format(startDate),
                                     style: TextStyle(
                                       fontSize: 16,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color: colors['textColor'],
                                     ),
                                   ),
@@ -938,7 +934,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                              color: colors['accent']!.withValues(alpha: 0.5),
+                              color: colors['border']!,
                             ),
                             color: colors['cardBackground'],
                           ),
@@ -964,7 +960,7 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                                     DateFormat('yyyy-MM-dd').format(endDate),
                                     style: TextStyle(
                                       fontSize: 16,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color: colors['textColor'],
                                     ),
                                   ),
@@ -991,15 +987,15 @@ class _GeneratePdfPageState extends State<GeneratePdfPage> {
                             children: [
                               Icon(
                                 Icons.picture_as_pdf,
-                                color: colors['textColor'],  // Explicitly set icon color
+                                color: colors['onAccent'],  // Explicitly set icon color
                               ),
                               const SizedBox(width: 8),
                               Text(
                                 langProvider.getText('generate_pdf_button'),
                                 style: TextStyle(
                                   fontSize: 16, 
-                                  fontWeight: FontWeight.bold,
-                                  color: colors['textColor'],  // Explicitly set text color
+                                  fontWeight: FontWeight.w600,
+                                  color: colors['onAccent'],  // Explicitly set text color
                                 ),
                               ),
                             ],

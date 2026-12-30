@@ -42,6 +42,6 @@ void main() {
     await theme.toggleTheme();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('language'), 'en');
-    expect(prefs.getBool('isDarkMode'), isFalse);
+    expect(prefs.getBool('isDarkMode'), isTrue);
   });
 }

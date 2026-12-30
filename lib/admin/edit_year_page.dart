@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../services/year_service.dart';
@@ -338,7 +339,7 @@ class _EditYearPageState extends State<EditYearPage> {
                     onPressed: () => Navigator.of(context).pop(true),
                     style: ElevatedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      backgroundColor: Colors.amber,
+                      backgroundColor: AppColors.warning,
                     ),
                     child: Text(langProvider.getText('update_year')),
                   ),
@@ -387,7 +388,7 @@ class _EditYearPageState extends State<EditYearPage> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: Colors.green,
+            backgroundColor: AppColors.success,
             content: Text(Provider.of<LanguageProvider>(context, listen: false).getText('year_updated_successfully')),
           ),
         );
@@ -396,7 +397,7 @@ class _EditYearPageState extends State<EditYearPage> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.danger,
             content: Text(Provider.of<LanguageProvider>(context, listen: false).getText('error_updating_year')),
           ),
         );
@@ -425,8 +426,8 @@ class _EditYearPageState extends State<EditYearPage> {
         primary: colors['accent']!,
         secondary: colors['accent']!,
         surface: colors['cardBackground']!,
-        error: colors['workSickLeave'] ?? Colors.red,
-        onPrimary: colors['textColor']!,
+        error: colors['workSickLeave'] ?? AppColors.danger,
+        onPrimary: colors['onAccent']!,
         onSecondary: colors['textColor']!,
         onSurface: colors['textColor']!,
         onError: Colors.white,
@@ -467,7 +468,7 @@ class _EditYearPageState extends State<EditYearPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(langProvider.getText('this_date_already')),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppColors.warning,
             ),
           );
         }
@@ -482,7 +483,7 @@ class _EditYearPageState extends State<EditYearPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(langProvider.getText('override_saturday')),
-              backgroundColor: Colors.blue,
+              backgroundColor: AppColors.info,
               duration: Duration(seconds: 3),
             ),
           );
@@ -495,7 +496,7 @@ class _EditYearPageState extends State<EditYearPage> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(langProvider.getText('override_sunday')),
-              backgroundColor: Colors.blue,
+              backgroundColor: AppColors.info,
               duration: Duration(seconds: 3),
             ),
           );
@@ -533,14 +534,13 @@ class _EditYearPageState extends State<EditYearPage> {
                     padding: const EdgeInsets.only(top: 8.0),
                     child: Text(
                       langProvider.getText('saturday_override_info'),
-                      style: const TextStyle(color: Colors.blue, fontSize: 12),
+                      style: const TextStyle(color: AppColors.info, fontSize: 12),
                     ),
                   ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
                   decoration: InputDecoration(
                     labelText: langProvider.getText('holiday_type'),
-                    border: const OutlineInputBorder(),
                   ),
                   value: tempSelectedType,
                   items: _holidayTypes.map((String type) {
@@ -602,8 +602,8 @@ class _EditYearPageState extends State<EditYearPage> {
         primary: colors['accent']!,
         secondary: colors['accent']!,
         surface: colors['cardBackground']!,
-        error: colors['workSickLeave'] ?? Colors.red,
-        onPrimary: colors['textColor']!,
+        error: colors['workSickLeave'] ?? AppColors.danger,
+        onPrimary: colors['onAccent']!,
         onSecondary: colors['textColor']!,
         onSurface: colors['textColor']!,
         onError: Colors.white,
@@ -730,7 +730,6 @@ class _EditYearPageState extends State<EditYearPage> {
     final langProvider = Provider.of<LanguageProvider>(context);
     
     return Card(
-      elevation: 2,
       color: colors['cardBackground'],
       child: Padding(
         padding: const EdgeInsets.all(14.0),
@@ -741,7 +740,7 @@ class _EditYearPageState extends State<EditYearPage> {
               langProvider.getText('ob_type_configs'),
               style: TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 color: colors['textColor'],
               ),
             ),
@@ -781,13 +780,6 @@ class _EditYearPageState extends State<EditYearPage> {
         border: Border.all(color: colors['accent']?.withValues(alpha: 0.3) ?? Colors.transparent),
         borderRadius: BorderRadius.circular(8),
         color: colors['cardBackground'],
-        boxShadow: [
-          BoxShadow(
-            color: obTypeColor.withValues(alpha: 0.1),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
-          )
-        ],
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -805,7 +797,7 @@ class _EditYearPageState extends State<EditYearPage> {
                 child: Text(
                   obType,
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: obTypeColor,
                     fontSize: 14,
                   ),
@@ -831,7 +823,7 @@ class _EditYearPageState extends State<EditYearPage> {
                   langProvider.getText('base_multiplier'),
                   style: TextStyle(
                     fontSize: 13, 
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: colors['textColor'],
                   ),
                 ),
@@ -852,13 +844,12 @@ class _EditYearPageState extends State<EditYearPage> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15, 
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: colors['accent'],
                           ),
                           decoration: InputDecoration(
                             isDense: true,
                             contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                            border: InputBorder.none,
                             hintStyle: TextStyle(color: colors['textColor']?.withValues(alpha: 0.5)),
                           ),
                           keyboardType: TextInputType.number,
@@ -912,7 +903,7 @@ class _EditYearPageState extends State<EditYearPage> {
                       langProvider.getText('time_ranges'),
                       style: TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         color: colors['textColor'],
                       ),
                     ),
@@ -926,13 +917,9 @@ class _EditYearPageState extends State<EditYearPage> {
                   ),
                   onPressed: () => _addTimeRange(obType),
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: colors['textColor'],
+                    foregroundColor: colors['onAccent'],
                     backgroundColor: colors['accent'],
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    elevation: 2,
                   ),
                 ),
               ],
@@ -1027,7 +1014,7 @@ class _EditYearPageState extends State<EditYearPage> {
                             '${langProvider.getText('range')} ${index + 1}',
                             style: TextStyle(
                               fontSize: 13,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                               color: colors['textColor'],
                             ),
                           ),
@@ -1182,13 +1169,12 @@ class _EditYearPageState extends State<EditYearPage> {
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontSize: 15,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                       color: colors['textColor'],
                                     ),
                                     decoration: const InputDecoration(
                                       isDense: true,
                                       contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-                                      border: InputBorder.none,
                                     ),
                                     keyboardType: TextInputType.number,
                                     validator: (value) {
@@ -1283,7 +1269,6 @@ class _EditYearPageState extends State<EditYearPage> {
                           children: [
                             // Year selection
                             Card(
-                              elevation: 2,
                               color: colors['cardBackground'],
                               child: Padding(
                                 padding: const EdgeInsets.all(16.0),
@@ -1294,7 +1279,7 @@ class _EditYearPageState extends State<EditYearPage> {
                                       langProvider.getText('year_information'),
                                       style: TextStyle(
                                         fontSize: 18,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                         color: colors['textColor'],
                                       ),
                                     ),
@@ -1311,8 +1296,6 @@ class _EditYearPageState extends State<EditYearPage> {
                                       child: DropdownButtonFormField<int>(
                                         decoration: InputDecoration(
                                           labelText: langProvider.getText('select_year_to_edit'),
-                                          border: const OutlineInputBorder(),
-                                          labelStyle: TextStyle(color: colors['textColor']),
                                           fillColor: colors['background'],
                                           filled: true,
                                         ),
@@ -1361,8 +1344,6 @@ class _EditYearPageState extends State<EditYearPage> {
                                       TextFormField(
                                         decoration: InputDecoration(
                                           labelText: langProvider.getText('vacation_days_per_employee'),
-                                          border: const OutlineInputBorder(),
-                                          labelStyle: TextStyle(color: colors['textColor']),
                                           fillColor: colors['background'],
                                           filled: true,
                                         ),
@@ -1393,7 +1374,6 @@ class _EditYearPageState extends State<EditYearPage> {
 
                               // Public holidays section
                               Card(
-                                elevation: 2,
                                 color: colors['cardBackground'],
                                 child: Padding(
                                   padding: const EdgeInsets.all(16.0),
@@ -1407,7 +1387,7 @@ class _EditYearPageState extends State<EditYearPage> {
                                             langProvider.getText('public_holidays'),
                                             style: TextStyle(
                                               fontSize: 18,
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                               color: colors['textColor'],
                                             ),
                                           ),
@@ -1433,7 +1413,7 @@ class _EditYearPageState extends State<EditYearPage> {
                                         label: Text(langProvider.getText('add_holiday')),
                                         onPressed: () => _selectHoliday(),
                                         style: ElevatedButton.styleFrom(
-                                          foregroundColor: colors['textColor'],
+                                          foregroundColor: colors['onAccent'],
                                           backgroundColor: colors['accent'],
                                         ),
                                       ),
@@ -1478,14 +1458,14 @@ class _EditYearPageState extends State<EditYearPage> {
                                                     holidayType.replaceAll('OB', ''),
                                                     style: TextStyle(
                                                       color: holidayColor,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontWeight: FontWeight.w600,
                                                     ),
                                                   ),
                                                 ),
                                                 title: Text(
                                                   DateFormat('EEE, MMM d, yyyy').format(holidayDate),
                                                   style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
+                                                    fontWeight: FontWeight.w600,
                                                     color: colors['textColor'],
                                                   ),
                                                 ),
@@ -1519,27 +1499,19 @@ class _EditYearPageState extends State<EditYearPage> {
                                   height: 50,
                                   child: ElevatedButton.icon(
                                     onPressed: _updateYear,
-                                    icon: Icon(Icons.save, color: colors['textColor']),
+                                    icon: Icon(Icons.save, color: colors['onAccent']),
                                     label: Text(
                                       langProvider.getText('update_year'),
                                       style: TextStyle(
                                         fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                        color: colors['textColor'],
+                                        fontWeight: FontWeight.w600,
+                                        color: colors['onAccent'],
                                       ),
                                     ),
                                     style: ElevatedButton.styleFrom(
-                                      foregroundColor: colors['textColor'],
+                                      foregroundColor: colors['onAccent'],
                                       backgroundColor: colors['accent'],
-                                      side: BorderSide(
-                                        color: colors['textColor']!.withValues(alpha: 0.3),
-                                        width: 2.0,
-                                      ),
                                       padding: const EdgeInsets.symmetric(vertical: 12),
-                                      elevation: 3,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
                                     ),
                                   ),
                                 ),
@@ -1557,7 +1529,7 @@ class _EditYearPageState extends State<EditYearPage> {
                                       langProvider.getText('no_years_available_edit'),
                                       style: TextStyle(
                                         fontSize: 18,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                         color: colors['textColor'],
                                       ),
                                     ),
@@ -1572,7 +1544,7 @@ class _EditYearPageState extends State<EditYearPage> {
                                         Navigator.pop(context);
                                       },
                                       style: ElevatedButton.styleFrom(
-                                        foregroundColor: colors['textColor'],
+                                        foregroundColor: colors['onAccent'],
                                         backgroundColor: colors['accent'],
                                       ),
                                       child: Text(langProvider.getText('go_back')),

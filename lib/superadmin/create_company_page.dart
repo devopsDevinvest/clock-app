@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
@@ -193,7 +194,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
               SnackBar(
                 content: Text(
                     'Company "${data['name']}" created with ID: ${data['id']}'),
-                backgroundColor: Colors.green,
+                backgroundColor: AppColors.success,
               ),
             );
             _companyNameController.clear();
@@ -225,7 +226,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Error: $e'),
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.danger,
             ),
           );
         }
@@ -277,7 +278,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(languageProvider.getText('company_deleted_success')),
-                backgroundColor: Colors.green,
+                backgroundColor: AppColors.success,
               ),
             );
             _fetchCompanies(); // Refresh company list
@@ -299,7 +300,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('${languageProvider.getText('error')}: $e'),
-              backgroundColor: Colors.red,
+              backgroundColor: AppColors.danger,
             ),
           );
         }
@@ -348,7 +349,6 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
                     children: [
                       // Create Company Card
                       Card(
-                        elevation: 4,
                         margin: const EdgeInsets.only(bottom: 24.0),
                         color: colors['cardBackground'],
                         child: Padding(
@@ -362,7 +362,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
                                   'Create New Company',
                                   style: TextStyle(
                                     fontSize: 18,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: colors['textColor'],
                                   ),
                                 ),
@@ -371,9 +371,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
                                   controller: _companyNameController,
                                   decoration: InputDecoration(
                                     labelText: 'Company Name',
-                                    border: const OutlineInputBorder(),
                                     prefixIcon: Icon(Icons.business, color: colors['accent']),
-                                    labelStyle: TextStyle(color: colors['textColor']),
                                   ),
                                   style: TextStyle(color: colors['textColor']),
                                   validator: (value) {
@@ -390,7 +388,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
                                     onPressed: _createCompany,
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: colors['accent'],
-                                      foregroundColor: colors['textColor'],
+                                      foregroundColor: colors['onAccent'],
                                       padding: const EdgeInsets.symmetric(vertical: 16),
                                     ),
                                     child: const Text('Create Company'),
@@ -407,7 +405,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
                         'Existing Companies',
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                       ),
@@ -418,8 +416,6 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
                         decoration: InputDecoration(
                           labelText: 'Search companies',
                           prefixIcon: Icon(Icons.search, color: colors['accent']),
-                          border: const OutlineInputBorder(),
-                          labelStyle: TextStyle(color: colors['textColor']),
                         ),
                         style: TextStyle(color: colors['textColor']),
                       ),
@@ -465,7 +461,7 @@ class CreateCompanyPageState extends State<CreateCompanyPage>
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         IconButton(
-                                          icon: Icon(Icons.delete, color: Colors.red),
+                                          icon: Icon(Icons.delete, color: AppColors.danger),
                                           tooltip: context.read<LanguageProvider>().getText('delete_company_tooltip'),
                                           onPressed: () => _deleteCompany(company),
                                         ),
@@ -551,7 +547,7 @@ class _DeleteCompanyDialogState extends State<_DeleteCompanyDialog> {
                   widget.languageProvider.getText('delete_company_warning'),
                   style: TextStyle(
                     color: colors['textColor'],
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -563,8 +559,8 @@ class _DeleteCompanyDialogState extends State<_DeleteCompanyDialog> {
                 Text(
                   widget.languageProvider.getText('delete_company_irreversible'),
                   style: TextStyle(
-                    color: Colors.red,
-                    fontWeight: FontWeight.bold,
+                    color: AppColors.danger,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -572,7 +568,7 @@ class _DeleteCompanyDialogState extends State<_DeleteCompanyDialog> {
                   '${widget.languageProvider.getText('company_name_to_confirm')}:',
                   style: TextStyle(
                     color: colors['textColor'],
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -586,7 +582,7 @@ class _DeleteCompanyDialogState extends State<_DeleteCompanyDialog> {
                     widget.company['name'],
                     style: TextStyle(
                       color: colors['accent'],
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -595,8 +591,6 @@ class _DeleteCompanyDialogState extends State<_DeleteCompanyDialog> {
                   controller: _confirmationController,
                   decoration: InputDecoration(
                     labelText: widget.languageProvider.getText('type_company_name'),
-                    border: const OutlineInputBorder(),
-                    labelStyle: TextStyle(color: colors['textColor']),
                   ),
                   style: TextStyle(color: colors['textColor']),
                 ),
@@ -614,7 +608,7 @@ class _DeleteCompanyDialogState extends State<_DeleteCompanyDialog> {
             ElevatedButton(
               onPressed: _canDelete ? () => Navigator.of(context).pop(true) : null,
               style: ElevatedButton.styleFrom(
-                backgroundColor: _canDelete ? Colors.red : Colors.grey,
+                backgroundColor: _canDelete ? AppColors.danger : Colors.grey,
                 foregroundColor: Colors.white,
               ),
               child: Text(widget.languageProvider.getText('delete_company')),

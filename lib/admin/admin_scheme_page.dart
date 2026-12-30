@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -351,11 +352,88 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
   }
 
   // Helper method to get initials from name
-  String _getInitials(String firstName, String lastName) {
-    String firstInitial =
-        firstName.isNotEmpty ? firstName[0].toLowerCase() : '';
-    String lastInitial = lastName.isNotEmpty ? lastName[0].toLowerCase() : '';
-    return '$firstInitial.$lastInitial';
+  String _getInitials(String firstName, String lastName) =>
+      [firstName, lastName].where((n) => n.isNotEmpty).map((n) => n[0].toUpperCase()).join();
+
+  // Large calendar cell: date on top, who works (or the shift) below
+  Widget _buildWideDayContent(
+    DateTime date,
+    Map<String, Color> colors,
+    LanguageProvider langProvider, {
+    required bool isToday,
+    required String holidayType,
+    required bool isSelected,
+  }) {
+    final dateString = DateFormat('yyyy-MM-dd').format(date);
+    final schedule = selectedUserId == null ? null : schedules[dateString];
+    final workers = selectedUserId == null
+        ? (allWorkersSchedules[dateString] ?? [])
+        : const <Map<String, dynamic>>[];
+    const maxChips = 3;
+
+    Widget chip(String label, Color color) => Container(
+          margin: const EdgeInsets.only(right: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Text(label,
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: color)),
+        );
+
+    final isVacation = schedule?['type'] == 'vacation';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                '${date.day}',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
+                  color: isToday ? colors['accent'] : colors['textColor'],
+                ),
+              ),
+              const Spacer(),
+              if (isSelected)
+                Icon(Icons.check_circle, size: 14, color: colors['accent'])
+              else if (holidayType == 'OB2' || holidayType == 'OB3')
+                Text(
+                  holidayType,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: colors['work$holidayType'],
+                  ),
+                ),
+            ],
+          ),
+          const Spacer(),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              children: [
+                if (schedule != null)
+                  chip(isVacation ? langProvider.getText('vacation') : schedule['time']!,
+                      isVacation ? colors['workVacation']! : colors['accent']!),
+                for (final worker in workers.take(maxChips))
+                  chip(
+                    _getInitials('${worker['firstName'] ?? ''}', '${worker['lastName'] ?? ''}'),
+                    worker['type'] == 'vacation' ? colors['workVacation']! : colors['accent']!,
+                  ),
+                if (workers.length > maxChips)
+                  chip('+${workers.length - maxChips}', colors['muted']!),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   // Add a new method to show workers for a specific date
@@ -389,7 +467,6 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
             ),
             child: AlertDialog(
               backgroundColor: colors['cardBackground'],
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               title: Column(
                 children: [
                   Text(
@@ -432,7 +509,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                       title: Text(
                         name,
                         style: TextStyle(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                       ),
@@ -487,11 +564,11 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
 
     Color? dayColor;
     if (isVacation) {
-      dayColor = Color.alphaBlend(colors['workVacation']!.withAlpha(51), colors['cardBackground']!);
+      dayColor = Color.alphaBlend(colors['workVacation']!.withAlpha(28), colors['cardBackground']!);
     } else if (holidayType == 'OB2') {
-      dayColor = Color.alphaBlend(colors['workOB2']!.withAlpha(51), colors['cardBackground']!);
+      dayColor = Color.alphaBlend(colors['workOB2']!.withAlpha(28), colors['cardBackground']!);
     } else if (holidayType == 'OB3') {
-      dayColor = Color.alphaBlend(colors['workOB3']!.withAlpha(51), colors['cardBackground']!);
+      dayColor = Color.alphaBlend(colors['workOB3']!.withAlpha(28), colors['cardBackground']!);
     } else if (isToday) {
       dayColor = Color.alphaBlend(colors['accent']!.withAlpha(25), colors['cardBackground']!);
     } else if (isSelected) {
@@ -573,19 +650,14 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                 ? colors['accent']!
                 : isToday 
                     ? colors['accent']!
-                    : Color.alphaBlend(colors['textColor']!.withAlpha(76), colors['background']!),
+                    : colors['border']!,
             width: isSelected ? 2 : 1,
           ),
           borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: Color.alphaBlend(colors['textColor']!.withAlpha(13), colors['background']!),
-              blurRadius: 1,
-              offset: const Offset(0, 1),
-            ),
-          ],
         ),
-        child: Stack(
+        child: isWideScreen
+            ? _buildWideDayContent(date, colors, langProvider, isToday: isToday, holidayType: holidayType, isSelected: isSelected)
+            : Stack(
           children: [
             Positioned.fill(
               child: Column(
@@ -595,7 +667,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                     date.day.toString(),
                     style: TextStyle(
                       fontSize: dayFontSize,
-                      fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
+                      fontWeight: isToday ? FontWeight.w600 : FontWeight.normal,
                       color: isToday ? colors['accent'] : colors['textColor'],
                     ),
                   ),
@@ -606,7 +678,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                         langProvider.getText('vacation'),
                         style: TextStyle(
                           fontSize: vacationFontSize,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['workVacation'],
                         ),
                         textAlign: TextAlign.center,
@@ -616,7 +688,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                         schedules[dateString]!['time']!.split('-')[0],
                         style: TextStyle(
                           fontSize: timeFontSize,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                         textAlign: TextAlign.center,
@@ -625,7 +697,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                         schedules[dateString]!['time']!.split('-')[1],
                         style: TextStyle(
                           fontSize: timeFontSize,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                         textAlign: TextAlign.center,
@@ -669,7 +741,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                 style: TextStyle(
                                   fontSize: initialsFontSize + 2,
                                   color: colors['textColor'],
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
@@ -734,13 +806,13 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
 
     if (isWideScreen) {
       // Use a fixed gap between boxes for wide screens
-      crossAxisSpacing = mainAxisSpacing = 15;
+      crossAxisSpacing = mainAxisSpacing = 8;
       // Calculate available width for calendar grid (maxWidth from parent container or screen)
-      double availableWidth = screenWidth > 700 ? 600 : screenWidth;
+      double availableWidth = screenWidth > 900 ? 880 : screenWidth;
       // 7 columns, 6 gaps between them
       dynamicBoxSize = ((availableWidth - (crossAxisSpacing * 6)) / 7).clamp(120, 180);
       dynamicMargin = 0; // Let the grid handle spacing
-      aspectRatio = 1.0;
+      aspectRatio = 1.5;
     }
 
     // Get translated weekday abbreviations
@@ -754,27 +826,43 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
       langProvider.getText('sun_abbr'),
     ];
 
+    // Wide screens have a separate weekday row, small ones keep it in the grid
+    final headerCells = isWideScreen ? 0 : 7;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         // Improved month header with styling
         Container(
           padding: const EdgeInsets.symmetric(vertical: 12.0),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: Color.alphaBlend(colors['accent']!.withAlpha(127), colors['background']!), width: 2),
-            ),
-          ),
           child: Text(
             DateFormat('MMMM yyyy').format(month),
             style: TextStyle(
-              fontSize: 20, 
-              fontWeight: FontWeight.bold,
+              fontSize: isWideScreen ? 26 : 20,
+              letterSpacing: -0.5,
+              fontWeight: FontWeight.w600,
               color: colors['textColor'],
             ),
           ),
         ),
         const SizedBox(height: 8), // Reduced space
+        if (isWideScreen)
+          Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 10),
+            child: Row(
+              children: [
+                for (final weekday in weekdays)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 12),
+                      child: Text(weekday,
+                          style: TextStyle(
+                              color: colors['muted'], fontSize: 13, fontWeight: FontWeight.w500)),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         // Calendar grid with more consistent aspect ratio
         GridView.builder(
           shrinkWrap: true,
@@ -785,9 +873,9 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
             mainAxisSpacing: mainAxisSpacing, // Less spacing on mobile
             crossAxisSpacing: crossAxisSpacing, // Less spacing on mobile
           ),
-          itemCount: 7 + daysInMonth + (firstWeekday - 1),
+          itemCount: headerCells + daysInMonth + (firstWeekday - 1),
           itemBuilder: (context, index) {
-            if (index < 7) {
+            if (index < headerCells) {
               // Weekday headers with NO background/opacity, just plain text
               return Container(
                 alignment: Alignment.center,
@@ -797,15 +885,15 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                 child: Text(
                   weekdays[index],
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: colors['textColor'],
-                    fontSize: isWideScreen ? (dynamicBoxSize * 0.14) : 10,
+                    fontWeight: FontWeight.w500,
+                    color: colors['muted'],
+                    fontSize: 10,
                   ),
                 ),
               );
             }
 
-            final dayIndex = index - 7 - (firstWeekday - 1);
+            final dayIndex = index - headerCells - (firstWeekday - 1);
             if (dayIndex < 0 || dayIndex >= daysInMonth) {
               return Container(); // Empty cell
             }
@@ -1007,7 +1095,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                 ),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(true),
-                  child: Text(langProvider.getText('reset'), style: const TextStyle(color: Colors.red)),
+                  child: Text(langProvider.getText('reset'), style: const TextStyle(color: AppColors.danger)),
                 ),
               ],
             );
@@ -1075,7 +1163,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                   onPressed: () => Navigator.of(context).pop(true),
                   child: Text(
                     langProvider.getText('confirm'),
-                    style: const TextStyle(color: Colors.blue),
+                    style: const TextStyle(color: AppColors.info),
                   ),
                 ),
               ],
@@ -1197,13 +1285,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                 padding: const EdgeInsets.all(16.0),
                 decoration: BoxDecoration(
                   color: colors['cardBackground'],
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color.alphaBlend(colors['textColor']!.withAlpha(13), colors['background']!),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+                  border: Border(bottom: BorderSide(color: colors['border']!)),
                 ),
                 child: Center(
                   child: Container(
@@ -1286,7 +1368,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                     child: Container(
                       // More constrained width to keep calendar from stretching too wide
                       constraints: BoxConstraints(
-                        maxWidth: isWideScreen ? 600 : double.infinity, // Reduced from 700 to 600
+                        maxWidth: isWideScreen ? 880 : double.infinity,
                       ),
                       child: Column(
                         children: [
@@ -1327,7 +1409,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                       '${langProvider.getText('remaining_vacation_days')}: $remainingVacationDays',
                                       style: TextStyle(
                                         fontSize: isWideScreen ? 18 : 14,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w600,
                                         color: colors['textColor'],
                                       ),
                                     ),
@@ -1348,14 +1430,6 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                   padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   decoration: BoxDecoration(
                     color: colors['cardBackground'],
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color.alphaBlend(colors['textColor']!.withAlpha(25), colors['background']!),
-                        spreadRadius: 1,
-                        blurRadius: 5,
-                        offset: const Offset(0, -3),
-                      ),
-                    ],
                   ),
                   child: Column(
                     children: [
@@ -1363,7 +1437,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                         '${selectedDates.length} ${langProvider.getText('dates_selected')}',
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: colors['textColor'],
                         ),
                       ),
@@ -1380,18 +1454,11 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                   child: SizedBox(
                                     height: 48,
                                     child: ElevatedButton.icon(
-                                      icon: Icon(Icons.access_time, color: colors['textColor']),
-                                      label: Text(langProvider.getText('set_times'), style: TextStyle(color: colors['textColor'])),
+                                      icon: Icon(Icons.access_time, color: colors['onAccent']),
+                                      label: Text(langProvider.getText('set_times'), style: TextStyle(color: colors['onAccent'])),
                                       onPressed: _setTimesForSelectedDates,
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: colors['accent'],
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                          side: BorderSide(
-                                            color: Color.alphaBlend(colors['textColor']!.withAlpha(76), colors['background']!),
-                                            width: 2,
-                                          ),
-                                        ),
                                       ),
                                     ),
                                   ),
@@ -1408,13 +1475,6 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                       onPressed: _setVacationDays,
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: Color.alphaBlend(colors['workVacation']!.withAlpha(204), colors['background']!),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                          side: BorderSide(
-                                            color: Color.alphaBlend(colors['textColor']!.withAlpha(76), colors['background']!),
-                                            width: 2,
-                                          ),
-                                        ),
                                       ),
                                     ),
                                   ),
@@ -1428,10 +1488,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                   child: ElevatedButton(
                                     onPressed: _resetSelectedSchedules,
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.red,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
+                                      backgroundColor: AppColors.danger,
                                     ),
                                     child: Text(langProvider.getText('reset'), style: TextStyle(color: colors['textColor'])),
                                   ),
@@ -1464,19 +1521,12 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                 children: [
                                   Expanded(
                                     child: ElevatedButton.icon(
-                                      icon: Icon(Icons.access_time, color: colors['textColor']),
-                                      label: Text(langProvider.getText('set_times'), style: TextStyle(color: colors['textColor'])),
+                                      icon: Icon(Icons.access_time, color: colors['onAccent']),
+                                      label: Text(langProvider.getText('set_times'), style: TextStyle(color: colors['onAccent'])),
                                       onPressed: _setTimesForSelectedDates,
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: colors['accent'],
                                         padding: const EdgeInsets.symmetric(vertical: 12),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                          side: BorderSide(
-                                            color: Color.alphaBlend(colors['textColor']!.withAlpha(76), colors['background']!),
-                                            width: 2,
-                                          ),
-                                        ),
                                       ),
                                     ),
                                   ),
@@ -1489,13 +1539,6 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: Color.alphaBlend(colors['workVacation']!.withAlpha(204), colors['background']!),
                                         padding: const EdgeInsets.symmetric(vertical: 12),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                          side: BorderSide(
-                                            color: Color.alphaBlend(colors['textColor']!.withAlpha(76), colors['background']!),
-                                            width: 2,
-                                          ),
-                                        ),
                                       ),
                                     ),
                                   ),
@@ -1508,11 +1551,8 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                     child: ElevatedButton(
                                       onPressed: _resetSelectedSchedules,
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.red,
+                                        backgroundColor: AppColors.danger,
                                         padding: const EdgeInsets.symmetric(vertical: 12),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
                                       ),
                                       child: Text(langProvider.getText('reset'), style: TextStyle(color: colors['textColor'])),
                                     ),
@@ -1558,7 +1598,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error_outline, size: 80, color: Colors.red),
+                  const Icon(Icons.error_outline, size: 80, color: AppColors.danger),
                   const SizedBox(height: 16),
                   Text(
                     '${langProvider.getText('an_error_occurred')}: $e',
@@ -1572,9 +1612,9 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colors['accent'],
-                      foregroundColor: colors['textColor'],
+                      foregroundColor: colors['onAccent'],
                     ),
-                    child: Text(langProvider.getText('go_back'), style: TextStyle(color: colors['textColor'])),
+                    child: Text(langProvider.getText('go_back'), style: TextStyle(color: colors['onAccent'])),
                   ),
                 ],
               ),
@@ -1635,7 +1675,6 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                       return AlertDialog(
                         backgroundColor: colors['cardBackground'],
                         contentPadding: const EdgeInsets.all(8),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         title: Text(langProvider.getText('select_worker'), style: TextStyle(color: colors['textColor'])),
                         content: SizedBox(
                           width: 350,
@@ -1650,10 +1689,6 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                   filled: true,
                                   fillColor: colors['background'],
                                   contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                    borderSide: BorderSide(color: colors['accent']!, width: 1),
-                                  ),
                                   hintStyle: TextStyle(color: Color.alphaBlend(colors['textColor']!.withAlpha(127), colors['background']!)),
                                 ),
                                 style: TextStyle(color: colors['textColor']),
@@ -1672,7 +1707,7 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
                                         title: Text(
                                           langProvider.getText('all_workers_admin_view'),
                                           style: TextStyle(
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w600,
                                             color: colors['textColor'],
                                           ),
                                         ),
@@ -1732,8 +1767,8 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         decoration: BoxDecoration(
           color: colors['background'],
-          border: Border.all(color: colors['accent']!, width: 1),
-          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: colors['border']!),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           children: [
@@ -1757,7 +1792,14 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
       data: Theme.of(context).copyWith(
         canvasColor: colors['cardBackground'],
       ),
-      child: DropdownButton<String>(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: colors['background'],
+          border: Border.all(color: colors['border']!),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: DropdownButton<String>(
         value: selectedYear,
         hint: Text(langProvider.getText('select_year'), style: TextStyle(color: colors['textColor'])),
         isExpanded: true,
@@ -1806,11 +1848,8 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
           }
         },
         icon: Icon(Icons.arrow_drop_down, color: colors['textColor']),
-        underline: Container(
-          height: 1,
-          color: colors['accent'],
-        ),
-      ),
+        underline: const SizedBox.shrink(),
+      )),
     );
   }
 
@@ -1820,7 +1859,14 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
       data: Theme.of(context).copyWith(
         canvasColor: colors['cardBackground'],
       ),
-      child: DropdownButton<String>(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: colors['background'],
+          border: Border.all(color: colors['border']!),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: DropdownButton<String>(
         value: selectedMonth,
         hint: Text(langProvider.getText('select_month'), style: TextStyle(color: colors['textColor'])),
         isExpanded: true,
@@ -1839,11 +1885,8 @@ class _AdminSchemePageState extends State<AdminSchemePage> {
           }
         },
         icon: Icon(Icons.arrow_drop_down, color: colors['textColor']),
-        underline: Container(
-          height: 1,
-          color: colors['accent'],
-        ),
-      ),
+        underline: const SizedBox.shrink(),
+      )),
     );
   }
 

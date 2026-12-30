@@ -122,15 +122,7 @@ class _CompanyIdPageState extends State<CompanyIdPage> {
 
                         // Card container for form
                         Card(
-                          elevation: 4,
                           color: colors['cardBackground'],
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(isLargeScreen ? 20 : 16),
-                            side: BorderSide(
-                              color: colors['textColor']!.withValues(alpha: 0.3),
-                              width: 1,
-                            ),
-                          ),
                           child: Padding(
                             padding: EdgeInsets.all(isLargeScreen ? 32.0 : 24.0),
                             child: Column(
@@ -140,7 +132,7 @@ class _CompanyIdPageState extends State<CompanyIdPage> {
                                   langProvider.getText('enter_company_id_title'),
                                   style: TextStyle(
                                     fontSize: isLargeScreen ? 24 : 20,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: colors['textColor'],
                                   ),
                                   textAlign: TextAlign.center,
@@ -177,28 +169,10 @@ class _CompanyIdPageState extends State<CompanyIdPage> {
                                   ),
                                   decoration: InputDecoration(
                                     labelText: langProvider.getText('company_id'),
-                                    labelStyle: TextStyle(color: colors['textColor']),
                                     hintText: langProvider.getText('company_id_hint'),
                                     hintStyle: TextStyle(color: colors['textColor']!.withValues(alpha: 0.5)),
                                     prefixIcon: Icon(Icons.corporate_fare,
                                         color: colors['accent']),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(
-                                        color: colors['accent']!,
-                                        width: 2,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(
-                                        color: colors['textColor']!.withValues(alpha: 0.3),
-                                        width: 1,
-                                      ),
-                                    ),
                                     contentPadding: EdgeInsets.symmetric(
                                       vertical: isLargeScreen ? 16 : 12,
                                       horizontal: 16,
@@ -216,22 +190,14 @@ class _CompanyIdPageState extends State<CompanyIdPage> {
                                           onPressed: _checkCompanyId,
                                           style: ElevatedButton.styleFrom(
                                             backgroundColor: colors['accent'],
-                                            foregroundColor: colors['textColor'],
-                                            side: BorderSide(
-                                              color: colors['textColor']!.withValues(alpha: 0.3),
-                                              width: 2.0,
-                                            ),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(12),
-                                            ),
-                                            elevation: 2,
+                                            foregroundColor: colors['onAccent'],
                                           ),
                                           child: Text(
                                             langProvider.getText('verify_company'),
                                             style: TextStyle(
                                               fontSize: isLargeScreen ? 18 : 16,
-                                              fontWeight: FontWeight.bold,
-                                              color: colors['textColor'],
+                                              fontWeight: FontWeight.w600,
+                                              color: colors['onAccent'],
                                             ),
                                           ),
                                         ),

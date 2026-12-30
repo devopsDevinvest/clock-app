@@ -2,51 +2,43 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeProvider with ChangeNotifier {
-  bool _isDarkMode = true;
+  bool _isDarkMode = false;
   bool get isDarkMode => _isDarkMode;
 
-  // Base work type colors - these define the color identity
-  final workTypeColors = {
-    'workRegular': const Color(0xFF00ADB5),   // Teal
-    'workSickLeave': const Color(0xFFE53935), // Red
-    'workVacation': const Color(0xFF1E88E5),  // Blue
-    'workVAB': const Color(0xFF7E57C2),       // Purple
-    'workOB1': const Color(0xFFF9A825),       // Orange/Yellow
-    'workOB2': const Color(0xFFFFB300),       // Amber
-    'workOB3': const Color(0xFF43A047),       // Green
+  static const darkColors = {
+    'background': Color(0xFF171C1D),
+    'cardBackground': Color(0xFF20272A),
+    'accent': Color(0xFF5BBFC0),
+    'onAccent': Color(0xFF0D2324),
+    'textColor': Color(0xFFEDEBE6),
+    'muted': Color(0xFF9BA5A6),
+    'border': Color(0xFF333C3F),
+
+    'workRegular': Color(0xFF5BBFC0),
+    'workSickLeave': Color(0xFFE08A80),
+    'workVacation': Color(0xFF86B4D9),
+    'workVAB': Color(0xFFB39DD0),
+    'workOB1': Color(0xFFDDA06E),
+    'workOB2': Color(0xFFE0BC6A),
+    'workOB3': Color(0xFF8FBF9C),
   };
 
-  // Theme colors
-  final darkColors = {
-    'background': const Color(0xFF222831),
-    'cardBackground': const Color(0xFF393E46),
-    'accent': const Color(0xFF00ADB5),
-    'textColor': const Color(0xFFEEEEEE),
-    
-    // Work time colors for dark mode - slightly lighter/brighter
-    'workRegular': const Color(0xFF00ADB5),   // Teal (unchanged)
-    'workSickLeave': const Color(0xFFE57373), // Lighter red for dark mode
-    'workVacation': const Color(0xFF4FC3F7),  // Lighter blue for dark mode
-    'workVAB': const Color(0xFF9575CD),       // Lighter purple for dark mode
-    'workOB1': const Color(0xFFFFB74D),       // Lighter orange for dark mode
-    'workOB2': const Color(0xFFFFD54F),       // Lighter amber for dark mode
-    'workOB3': const Color(0xFF81C784),       // Lighter green for dark mode
-  };
+  static const lightColors = {
+    'background': Color(0xFFF7F5F1),
+    'cardBackground': Color(0xFFFFFFFF),
+    'accent': Color(0xFF00757B),
+    'onAccent': Color(0xFFFFFFFF),
+    'textColor': Color(0xFF1E2A2C),
+    'muted': Color(0xFF657072),
+    'border': Color(0xFFE3DFD7),
 
-  final lightColors = {
-    'background': const Color(0xFFEEEEEE),
-    'cardBackground': const Color(0xFFFFFFFF),
-    'accent': const Color(0xFF00ADB5),
-    'textColor': const Color(0xFF222831),
-    
-    // Work time colors for light mode - deeper/more saturated
-    'workRegular': const Color(0xFF00838F),   // Deeper teal for light mode
-    'workSickLeave': const Color(0xFFD32F2F), // Deeper red for light mode
-    'workVacation': const Color(0xFF0277BD),  // Deeper blue for light mode
-    'workVAB': const Color(0xFF5E35B1),       // Deeper purple for light mode
-    'workOB1': const Color(0xFFEF6C00),       // Deeper orange for light mode
-    'workOB2': const Color(0xFFFF8F00),       // Deeper amber for light mode
-    'workOB3': const Color(0xFF2E7D32),       // Deeper green for light mode
+    'workRegular': Color(0xFF00757B),
+    'workSickLeave': Color(0xFFB0473D),
+    'workVacation': Color(0xFF356C9B),
+    'workVAB': Color(0xFF755C96),
+    'workOB1': Color(0xFFA85C22),
+    'workOB2': Color(0xFF9A6B0C),
+    'workOB3': Color(0xFF45784F),
   };
 
   Map<String, Color> get colors => _isDarkMode ? darkColors : lightColors;
@@ -57,7 +49,7 @@ class ThemeProvider with ChangeNotifier {
 
   Future<void> _loadThemePreference() async {
     final prefs = await SharedPreferences.getInstance();
-    _isDarkMode = prefs.getBool('isDarkMode') ?? true;
+    _isDarkMode = prefs.getBool('isDarkMode') ?? false;
     notifyListeners();
   }
 

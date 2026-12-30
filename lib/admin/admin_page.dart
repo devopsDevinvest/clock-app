@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'dart:core';
 import 'package:http/http.dart' as http;
@@ -189,15 +190,8 @@ Future<void> _showChangePasswordDialog(int userId, String userName) async {
             obscureText: true,
             decoration: InputDecoration(
               labelText: langProvider.getText('new_password'),
-              labelStyle: TextStyle(color: colors['textColor']),
               helperText: langProvider.getText('password_requirements'),
               helperStyle: TextStyle(color: colors['textColor']?.withValues(alpha: 0.7)),
-              enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: colors['accent']!),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: colors['accent']!, width: 2),
-              ),
             ),
             style: TextStyle(color: colors['textColor']),
             validator: (value) {
@@ -228,7 +222,7 @@ Future<void> _showChangePasswordDialog(int userId, String userName) async {
             style: ElevatedButton.styleFrom(
               backgroundColor: colors['accent'],
             ),
-            child: Text(langProvider.getText('change_password'), style: TextStyle(color: colors['textColor'])),
+            child: Text(langProvider.getText('change_password'), style: TextStyle(color: colors['onAccent'])),
           ),
         ],
       );
@@ -309,7 +303,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                   onPressed: () => Navigator.of(context).pop(true),
                   child: Text(
                     langProvider.getText('delete'),
-                    style: const TextStyle(color: Colors.red),
+                    style: const TextStyle(color: AppColors.danger),
                   ),
                 ),
               ],
@@ -387,8 +381,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                         decoration: InputDecoration(
                           labelText: langProvider.getText('first_name'),
                           prefixIcon: Icon(Icons.person, color: colors['accent']),
-                          labelStyle: TextStyle(color: colors['textColor']),
-                          border: const OutlineInputBorder(),
                         ),
                         style: TextStyle(color: colors['textColor']),
                         validator: (value) {
@@ -404,8 +396,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                         decoration: InputDecoration(
                           labelText: langProvider.getText('last_name'),
                           prefixIcon: Icon(Icons.person_outline, color: colors['accent']),
-                          labelStyle: TextStyle(color: colors['textColor']),
-                          border: const OutlineInputBorder(),
                         ),
                         style: TextStyle(color: colors['textColor']),
                         validator: (value) {
@@ -421,8 +411,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                         decoration: InputDecoration(
                           labelText: langProvider.getText('email'),
                           prefixIcon: Icon(Icons.email, color: colors['accent']),
-                          labelStyle: TextStyle(color: colors['textColor']),
-                          border: const OutlineInputBorder(),
                         ),
                         style: TextStyle(color: colors['textColor']),
                         validator: (value) {
@@ -442,8 +430,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                         decoration: InputDecoration(
                           labelText: langProvider.getText('password'),
                           prefixIcon: Icon(Icons.lock, color: colors['accent']),
-                          labelStyle: TextStyle(color: colors['textColor']),
-                          border: const OutlineInputBorder(),
                           helperText: langProvider.getText('password_requirements'),
                           helperStyle: TextStyle(color: colors['textColor']?.withValues(alpha: 0.7)),
                         ),
@@ -467,8 +453,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                         decoration: InputDecoration(
                           labelText: langProvider.getText('select_role'),
                           prefixIcon: Icon(Icons.admin_panel_settings, color: colors['accent']),
-                          labelStyle: TextStyle(color: colors['textColor']),
-                          border: const OutlineInputBorder(),
                         ),
                         dropdownColor: colors['cardBackground'],
                         style: TextStyle(color: colors['textColor']),
@@ -507,7 +491,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: colors['accent'],
-                    foregroundColor: colors['textColor'],
+                    foregroundColor: colors['onAccent'],
                   ),
                   child: Text(langProvider.getText('create_user')),
                   onPressed: () {
@@ -566,7 +550,7 @@ Future<void> _deleteUser(int userId, String userName) async {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(langProvider.getText('user_created_success')),
-            backgroundColor: Colors.green,
+            backgroundColor: AppColors.success,
           ),
         );
         _fetchUsers(); // Refresh the users list
@@ -592,7 +576,7 @@ Future<void> _deleteUser(int userId, String userName) async {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${langProvider.getText('error')}: $e'),
-            backgroundColor: Colors.red,
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -630,7 +614,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                     langProvider.getText('help_getting_started'),
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: colors['accent'],
                     ),
                   ),
@@ -683,7 +667,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                     langProvider.getText('help_key_features'),
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: colors['accent'],
                     ),
                   ),
@@ -731,7 +715,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                                 style: TextStyle(
                                   color: colors['textColor'],
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -888,10 +872,10 @@ Future<void> _deleteUser(int userId, String userName) async {
                                             Text(
                                               '${langProvider.getText('workers')}: $workerCount/${workerLimit > 0 ? workerLimit : "?"}',
                                               style: TextStyle(
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w600,
                                                 color: workerLimit > 0 && workerCount >= workerLimit
-                                                    ? Colors.red
-                                                    : Colors.green,
+                                                    ? AppColors.danger
+                                                    : colors['textColor'],
                                                 fontSize: 16,
                                               ),
                                             ),
@@ -901,7 +885,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                                                 child: Text(
                                                   langProvider.getText('change_subscription_to_add_workers'),
                                                   style: TextStyle(
-                                                    color: Colors.red[700],
+                                                    color: AppColors.danger,
                                                     fontWeight: FontWeight.w500,
                                                     fontSize: 14,
                                                   ),
@@ -922,8 +906,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                                             decoration: InputDecoration(
                                               labelText: langProvider.getText('search_users'),
                                               prefixIcon: Icon(Icons.search, color: colors['accent']),
-                                              border: const OutlineInputBorder(),
-                                              labelStyle: TextStyle(color: colors['textColor']),
                                             ),
                                             style: TextStyle(color: colors['textColor']),
                                           ),
@@ -943,13 +925,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                                   height: double.infinity,
                                   decoration: BoxDecoration(
                                     color: colors['cardBackground'],
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black,
-                                        blurRadius: 5,
-                                        offset: const Offset(-2, 0),
-                                      ),
-                                    ],
+                                    border: Border(left: BorderSide(color: colors['border']!)),
                                   ),
                                   child: _buildActionPanel(colors, langProvider),
                                 ),
@@ -968,10 +944,10 @@ Future<void> _deleteUser(int userId, String userName) async {
                                 Text(
                                   '${langProvider.getText('workers')}: $workerCount/${workerLimit > 0 ? workerLimit : "?"}',
                                   style: TextStyle(
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                     color: workerLimit > 0 && workerCount >= workerLimit
-                                        ? Colors.red
-                                        : Colors.green,
+                                        ? AppColors.danger
+                                        : colors['textColor'],
                                     fontSize: 16,
                                   ),
                                 ),
@@ -982,7 +958,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                                     child: Text(
                                       langProvider.getText('change_subscription_to_add_workers'),
                                       style: TextStyle(
-                                        color: Colors.red[700],
+                                        color: AppColors.danger,
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14,
                                       ),
@@ -1001,8 +977,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                               decoration: InputDecoration(
                                 labelText: langProvider.getText('search_users'),
                                 prefixIcon: Icon(Icons.search, color: colors['accent']),
-                                border: const OutlineInputBorder(),
-                                labelStyle: TextStyle(color: colors['textColor']),
                               ),
                               style: TextStyle(color: colors['textColor']),
                             ),
@@ -1027,13 +1001,6 @@ Future<void> _deleteUser(int userId, String userName) async {
                                       height: double.infinity,
                                       decoration: BoxDecoration(
                                         color: colors['cardBackground'],
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black,
-                                            blurRadius: 5,
-                                            offset: const Offset(-2, 0),
-                                          ),
-                                        ],
                                       ),
                                       child: _buildActionPanel(colors, langProvider),
                                     ),
@@ -1044,7 +1011,7 @@ Future<void> _deleteUser(int userId, String userName) async {
                                   padding: const EdgeInsets.all(12),
                                   itemCount: _filteredUsers.length,
                                   separatorBuilder: (context, index) =>
-                                      const Divider(height: 2),
+                                      const SizedBox(height: 10),
                                   itemBuilder: (context, index) => _buildUserCard(_filteredUsers[index], colors, langProvider),
                                 ),
                           ),
@@ -1114,10 +1081,10 @@ Future<void> _deleteUser(int userId, String userName) async {
                             ),
                           ),
                           // Help button
-                          FloatingActionButton(
+                          FloatingActionButton.small(
                             onPressed: _showHelpDialog,
                             backgroundColor: colors['accent'],
-                            foregroundColor: colors['textColor'],
+                            foregroundColor: colors['onAccent'],
                             child: const Icon(Icons.help_outline),
                             tooltip: langProvider.getText('help'),
                           ),
@@ -1127,11 +1094,13 @@ Future<void> _deleteUser(int userId, String userName) async {
                   ],
                 ),
           // Only show floating action buttons on mobile screens
+          floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
           floatingActionButton: isWideScreen 
               ? null 
-              : Padding(
-                  padding: const EdgeInsets.only(bottom: 10.0),
-                  child: _buildActionButtons(colors, langProvider),
+              : FloatingActionButton.extended(
+                  onPressed: () => _showActionSheet(colors, langProvider),
+                  icon: const Icon(Icons.tune),
+                  label: Text(langProvider.getText('admin_actions')),
                 ),
         );
       },
@@ -1147,7 +1116,7 @@ Future<void> _deleteUser(int userId, String userName) async {
       padding: const EdgeInsets.all(16),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
-        childAspectRatio: 2.2,
+        mainAxisExtent: 104,
         mainAxisSpacing: 16,
         crossAxisSpacing: 16,
       ),
@@ -1159,103 +1128,75 @@ Future<void> _deleteUser(int userId, String userName) async {
   // Extract user card building to a separate method
   Widget _buildUserCard(Map<String, dynamic> user, Map<String, Color> colors, LanguageProvider langProvider) {
     final bool isAdmin = user['role'] == 'admin';
-    
+    final name = '${user['first_name']} ${user['last_name']}';
+    final initials = [user['first_name'], user['last_name']]
+        .map((n) => '$n')
+        .where((n) => n.isNotEmpty)
+        .map((n) => n[0].toUpperCase())
+        .join();
+    final avatarColor = isAdmin ? colors['muted']! : colors['accent']!;
+
     return Card(
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      color: colors['cardBackground'],
-      elevation: isAdmin ? 1 : 3,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: BorderSide(
-          color: isAdmin
-              ? Colors.grey[400]! // Use a neutral color for admin border
-              : colors['accent']!,
-          width: 1.0,
-        ),
-      ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16, vertical: 8),
-        leading: CircleAvatar(
-          backgroundColor: isAdmin
-              ? Colors.grey[400]! // Use a neutral color for admin avatar
-              : colors['accent'],
-          child: Icon(
-            isAdmin ? Icons.admin_panel_settings : Icons.person,
-            color: colors['textColor'],
-          ),
-        ),
-        title: Text(
-          '${user['first_name']} ${user['last_name']}',
-          style: TextStyle(
-            color: colors['textColor'],
-            fontWeight: isAdmin ? FontWeight.bold : FontWeight.normal,
-            fontSize: 16,
-          ),
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(user['email'], style: TextStyle(color: colors['textColor']!)),
-            const SizedBox(height: 4),
-            Text(
-              isAdmin 
-                ? langProvider.getText('administrator') 
-                : langProvider.getText('worker'),
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: isAdmin
-                    ? Colors.red[700]
-                    : Colors.green[700],
-              ),
-            ),
-          ],
-        ),
-        isThreeLine: true,
-        trailing: isAdmin
-            ? null
-            : Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButton(
-                    icon: Icon(
-                      Icons.edit,
-                      color: colors['accent'],
-                      size: 20,
-                    ),
-                    onPressed: () => _showChangePasswordDialog(
-                      user['id'],
-                      '${user['first_name']} ${user['last_name']}',
-                    ),
-                    tooltip: langProvider.getText('change_password_tooltip'),
-                  ),
-                  IconButton(
-                    icon: const Icon(
-                      Icons.delete,
-                      color: Colors.red,
-                    ),
-                    onPressed: () => _deleteUser(
-                      user['id'],
-                      '${user['first_name']} ${user['last_name']}',
-                    ),
-                    tooltip: langProvider.getText('delete_tooltip'),
-                  ),
-                ],
-              ),
+      margin: EdgeInsets.zero,
+      child: InkWell(
         onTap: isAdmin
             ? null
-            : () {
-                Navigator.push(
+            : () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => UserWorkTimesPage(
-                      userId: user['id'] as int,
-                      userName:
-                          '${user['first_name']} ${user['last_name']}',
-                    ),
+                    builder: (context) =>
+                        UserWorkTimesPage(userId: user['id'] as int, userName: name),
                   ),
-                );
-              },
+                ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 22,
+                backgroundColor: avatarColor.withValues(alpha: 0.12),
+                child: Text(initials,
+                    style: TextStyle(
+                        color: avatarColor, fontSize: 14, fontWeight: FontWeight.w600)),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(name,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            color: colors['textColor'], fontSize: 15, fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 2),
+                    Text('${user['email']}',
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: colors['muted'], fontSize: 13)),
+                    const SizedBox(height: 2),
+                    Text(langProvider.getText(isAdmin ? 'administrator' : 'worker'),
+                        style: TextStyle(color: avatarColor, fontSize: 13)),
+                  ],
+                ),
+              ),
+              if (!isAdmin) ...[
+                IconButton(
+                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  color: colors['muted'],
+                  onPressed: () => _showChangePasswordDialog(user['id'], name),
+                  tooltip: langProvider.getText('change_password_tooltip'),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline, size: 20),
+                  color: colors['muted'],
+                  onPressed: () => _deleteUser(user['id'], name),
+                  tooltip: langProvider.getText('delete_tooltip'),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -1265,37 +1206,33 @@ Future<void> _deleteUser(int userId, String userName) async {
     return Padding(
       padding: const EdgeInsets.all(20.0),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Panel header
           Text(
             langProvider.getText('admin_actions'),
             style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
               color: colors['textColor'],
             ),
           ),
-          const SizedBox(height: 8),
-          Divider(color: colors['accent'], thickness: 2),
           const SizedBox(height: 20),
           
           // Add User button
           _buildActionButton(
             icon: Icons.person_add,
             label: langProvider.getText('add_user'),
-            color: Colors.green,
-            textColor: Colors.white,
+            isPrimary: true,
             onPressed: _showAddUserDialog,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           
           // Action buttons - same as floating action buttons but styled for side panel
           _buildActionButton(
             icon: Icons.calendar_month,
             label: langProvider.getText('view_edit_schedule'),
-            color: colors['accent']!,
-            textColor: colors['textColor']!,
             onPressed: () {
               try {
                 Navigator.push(
@@ -1309,13 +1246,11 @@ Future<void> _deleteUser(int userId, String userName) async {
               }
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           
           _buildActionButton(
             icon: Icons.picture_as_pdf,
             label: langProvider.getText('generate_pdf'),
-            color: colors['accent']!,
-            textColor: colors['textColor']!,
             onPressed: () {
               Navigator.push(
                 context,
@@ -1323,13 +1258,11 @@ Future<void> _deleteUser(int userId, String userName) async {
               );
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           
           _buildActionButton(
             icon: Icons.add_circle_outline,
             label: langProvider.getText('create_year'),
-            color: colors['accent']!,
-            textColor: colors['textColor']!,
             onPressed: () {
               Navigator.push(
                 context,
@@ -1337,13 +1270,11 @@ Future<void> _deleteUser(int userId, String userName) async {
               );
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           
           _buildActionButton(
             icon: Icons.edit_calendar,
             label: langProvider.getText('edit_year'),
-            color: colors['accent']!,
-            textColor: colors['textColor']!,
             onPressed: () {
               Navigator.push(
                 context,
@@ -1351,9 +1282,6 @@ Future<void> _deleteUser(int userId, String userName) async {
               );
             },
           ),
-          
-          const Spacer(),
-          
         ],
       ),
     );
@@ -1363,171 +1291,35 @@ Future<void> _deleteUser(int userId, String userName) async {
   Widget _buildActionButton({
     required IconData icon,
     required String label,
-    required Color color,
-    required Color textColor,
     required VoidCallback onPressed,
+    bool isPrimary = false,
   }) {
-    return ElevatedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, color: textColor),
-      label: Text(label, style: TextStyle(color: textColor)),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        elevation: 2,
-      ),
-    );
+    const alignment = Alignment.centerLeft;
+    return isPrimary
+        ? ElevatedButton.icon(
+            onPressed: onPressed,
+            icon: Icon(icon, size: 20),
+            label: Text(label),
+            style: ElevatedButton.styleFrom(alignment: alignment),
+          )
+        : OutlinedButton.icon(
+            onPressed: onPressed,
+            icon: Icon(icon, size: 20),
+            label: Text(label),
+            style: OutlinedButton.styleFrom(alignment: alignment),
+          );
   }
 
-  // Column of floating action buttons for mobile layout
-  Widget _buildActionButtons(Map<String, Color> colors, LanguageProvider langProvider) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        // Add User button
-        SizedBox(
-          width: 160,
-          child: ElevatedButton.icon(
-            onPressed: _showAddUserDialog,
-            icon: const Icon(Icons.person_add, color: Colors.white),
-            label: Text(langProvider.getText('add_user'), style: const TextStyle(color: Colors.white)),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.green,
-              foregroundColor: Colors.white,
-              side: const BorderSide(
-                color: Colors.white,
-                width: 2.0,
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        // View/Edit Schedule button
-        SizedBox(
-          width: 160,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              try {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AdminSchemePage()),
-                );
-              } catch (e) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('${langProvider.getText('error')}: $e')),
-                );
-              }
-            },
-            icon: Icon(Icons.calendar_month, color: colors['textColor']),
-            label: Text(langProvider.getText('view_edit_schedule'), style: TextStyle(color: colors['textColor'])),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colors['accent'],
-              foregroundColor: colors['textColor'],
-              side: BorderSide(
-                color: colors['textColor']!,
-                width: 2.0,
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        // Generate PDF button
-        SizedBox(
-          width: 160,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const GeneratePdfPage()),
-              );
-            },
-            icon: Icon(Icons.picture_as_pdf, color: colors['textColor']),
-            label: Text(langProvider.getText('generate_pdf'), style: TextStyle(color: colors['textColor'])),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colors['accent'],
-              foregroundColor: colors['textColor'],
-              side: BorderSide(
-                color: colors['textColor']!,
-                width: 2.0,
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        // Create Year button
-        SizedBox(
-          width: 160,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const CreateYearPage()),
-              );
-            },
-            icon: Icon(Icons.add_circle_outline, color: colors['textColor']),
-            label: Text(langProvider.getText('create_year'), style: TextStyle(color: colors['textColor'])),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colors['accent'],
-              foregroundColor: colors['textColor'],
-              side: BorderSide(
-                color: colors['textColor']!,
-                width: 2.0,
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        // Edit Year button
-        SizedBox(
-          width: 160,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const EditYearPage()),
-              );
-            },
-            icon: Icon(Icons.edit_calendar, color: colors['textColor']),
-            label: Text(langProvider.getText('edit_year'), style: TextStyle(color: colors['textColor'])),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colors['accent'],
-              foregroundColor: colors['textColor'],
-              side: BorderSide(
-                color: colors['textColor']!,
-                width: 2.0,
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ),
-      ],
+  // Mobile: the same actions in a bottom sheet
+  void _showActionSheet(Map<String, Color> colors, LanguageProvider langProvider) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: colors['cardBackground'],
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(child: _buildActionPanel(colors, langProvider)),
+      ),
     );
   }
 }
